@@ -60,4 +60,6 @@ When you need to rebuild:
 
 ## Decisions and state
 
-[`AGENTS.md`](AGENTS.md) is the briefing every AI agent reads first: current state of each repo, a one-line-per-decision log with the rejected alternatives, and what's still open. It's written for agents, but it's also the shortest accurate summary of the project.
+- [`docs/adr/`](docs/adr/) — architecture decision records: why things are the way they are. Repo-specific ones live in each submodule's `docs/adr/`.
+- [`docs/domain/domain-model.md`](docs/domain/domain-model.md) — the domain model and its vocabulary.
+- [`AGENTS.md`](AGENTS.md) — the briefing AI agents load first; each submodule has its own for its area.
