@@ -11,7 +11,7 @@ MIT repos under `github.com/maciej-jedral`, linked as git submodules of this met
 
 | Repo | Holds | Live |
 |---|---|---|
-| `pinch` (this) | `docker-compose.yml`, `install.sh`, this file | — |
+| `pinch` (this) | `docker-compose.yml`, `install.sh`, `docs/domain/`, this file | — |
 | `pinch-backend` → `backend/` | Symfony 7.4 / PHP 8.4 on FrankenPHP; `Dockerfile`, `compose.prod.yml`, deploy workflow | `https://api.pinchapp.fyi` |
 | `pinch-frontend` → `frontend/` | Next.js 16 (App Router, TS strict, Tailwind v4) | `https://pinchapp.fyi` |
 | `pinch-terraform` → `terraform/` | AWS EC2 + Neon Postgres + Porkbun DNS + budget, Terraform 1.16 via `./tf` (Docker) | — |
@@ -26,6 +26,8 @@ homepage fetches `GET /api/hello`, which does a `SELECT 1`; `GET /api/health` is
   rounds with recommendations), get an explicit go-ahead, then implement. Record outcomes here.
 - **Respect deferrals.** When the user says something is out of scope, leave it out entirely — no
   "small additions". Plans are not tracked in this repo; ask the user.
+- **Domain work uses `docs/domain/domain-model.md`.** When adding or changing anything in the domain
+  (entities, API fields, UI labels, calculations), read it first and use its terms. Infra tasks can skip it.
 - **Nothing runs on the host.** No php/composer/node/npm/terraform/aws binaries: `docker compose exec
   backend composer …`, `docker compose exec frontend npm …`, `terraform/tf …`.
 - **Submodule change = three steps**: commit+push inside `backend/`/`frontend/`/`terraform/` → in `pinch`:
