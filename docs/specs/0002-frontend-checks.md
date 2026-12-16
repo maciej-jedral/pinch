@@ -1,8 +1,9 @@
 # 0002. Frontend checks in CI and Claude Code hooks
 
-- **Status:** Accepted
+- **Status:** Implemented
 - **Date:** 2026-12-16
-- **Implemented in:** —
+- **Implemented in:** maciej-jedral/pinch-frontend#6 and meta-repo commits (hooks); rulesets in
+  both repos' settings; verified on pinch-frontend#7
 
 ## Problem
 
@@ -88,5 +89,5 @@ effect: direct pushes to `main` are refused too, which matches the PR-only workf
 - [x] T3. Hooks: `.claude/hooks/frontend-format.sh`, `.claude/hooks/frontend-check.sh`,
       `.claude/settings.json` (`pinch`); verify R4, R5
 - [x] T4. Update `AGENTS.md` in meta (hooks rule) and frontend (CI, Node pin)
-- [ ] T5. User: merge the frontend PR; add the rulesets in both repos (steps from Claude); verify R2, R3
-- [ ] T6. Bump the frontend submodule; set this spec to `Implemented`
+- [x] T5. User: merge the frontend PR; add the rulesets in both repos (steps from Claude); verify R2, R3
+- [x] T6. Bump the frontend submodule; set this spec to `Implemented`
