@@ -19,7 +19,8 @@ When in doubt, it affects more than one repo. Link related ADRs in other repos w
 
 When choosing or changing a technology, a hosting or deployment approach, a pipeline, a data store, or a
 cross-cutting convention: anything a future reader would ask "why is it like this?" about. Routine code
-choices do not need one.
+choices do not need one, and decisions that matter only to one change stay in that change's spec
+(`docs/specs/README.md`).
 
 ## How
 

@@ -13,7 +13,7 @@ MIT repos under `github.com/maciej-jedral`, linked as git submodules of this met
 
 | Repo | Holds | Live |
 |---|---|---|
-| `pinch` (this) | `docker-compose.yml`, `install.sh`, `docs/domain/`, `docs/adr/`, this file | — |
+| `pinch` (this) | `docker-compose.yml`, `install.sh`, `docs/domain/`, `docs/adr/`, `docs/specs/`, this file | — |
 | `pinch-backend` → `backend/` | Symfony 7.4 / PHP 8.4 on FrankenPHP; Dockerfile, deploy workflow | `https://api.pinchapp.fyi` |
 | `pinch-frontend` → `frontend/` | Next.js 16 (App Router, TS strict, Tailwind v4) on Vercel | `https://pinchapp.fyi` |
 | `pinch-terraform` → `terraform/` | AWS EC2 + Neon Postgres + Porkbun DNS, Terraform via `./tf` (Docker) | — |
@@ -27,7 +27,9 @@ liveness probe. That is the entire app.
 - **Grill, then confirm, then build.** For anything non-trivial run the grilling interview (numbered
   rounds with recommendations), get an explicit go-ahead, then implement.
 - **Respect deferrals.** When the user says something is out of scope, leave it out entirely — no
-  "small additions". Plans are not tracked in these repos; ask the user.
+  "small additions".
+- **Non-trivial changes get a spec first.** After grilling, write a spec, get it accepted, then build.
+  Where specs go, their statuses and the template: `docs/specs/README.md`.
 - **Domain work uses `docs/domain/domain-model.md`.** When adding or changing anything in the domain
   (entities, API fields, UI labels, calculations), read it first and use its terms.
 - **Architecture changes go through ADRs.** Before changing an architectural decision, read the relevant
