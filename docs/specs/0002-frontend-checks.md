@@ -84,9 +84,9 @@ effect: direct pushes to `main` are refused too, which matches the PR-only workf
 
 - [x] T1. Frontend branch: `engines` in `package.json`, refresh the lock file, `.github/workflows/checks.yml`;
       confirm all four checks pass locally first (`pinch-frontend`)
-- [ ] T2. Open the PR; confirm **Checks** is green and the planted-failure check (R1)
+- [x] T2. Open the PR; confirm **Checks** is green and the planted-failure check (R1)
 - [x] T3. Hooks: `.claude/hooks/frontend-format.sh`, `.claude/hooks/frontend-check.sh`,
       `.claude/settings.json` (`pinch`); verify R4, R5
-- [ ] T4. Update `AGENTS.md` in meta (hooks rule) and frontend (CI, Node pin)
+- [x] T4. Update `AGENTS.md` in meta (hooks rule) and frontend (CI, Node pin)
 - [ ] T5. User: merge the frontend PR; add the rulesets in both repos (steps from Claude); verify R2, R3
 - [ ] T6. Bump the frontend submodule; set this spec to `Implemented`
