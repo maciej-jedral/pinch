@@ -43,9 +43,10 @@ Auth: `CLAUDE_CODE_OAUTH_TOKEN` secret (subscription token) in both repos. Spec:
   ADR; a new or changed decision gets a new ADR. Where it goes and how to write it: `docs/adr/README.md`.
 - **Nothing runs on the host.** No php/composer/node/npm/terraform/aws binaries: `docker compose exec
   backend composer …`, `docker compose exec frontend npm …`, `terraform/tf …`.
-- **Claude Code hooks** (`.claude/settings.json`): after each Edit/Write, php-cs-fixer fixes the edited
-  `backend/` PHP file; on Stop, PHPStan runs on the backend when its PHP files have uncommitted changes and
-  blocks with the errors. Both skip when the stack is down.
+- **Claude Code hooks** (`.claude/settings.json`, scripts in `.claude/hooks/`): after each Edit/Write,
+  php-cs-fixer fixes the edited `backend/` PHP file and Prettier formats the edited `frontend/` file; on
+  Stop, PHPStan runs on the backend when its PHP files have uncommitted changes, and typecheck + lint run
+  on the frontend when its source files do; errors block. All skip when the stack is down.
 - **Submodule change = three steps**: commit+push inside `backend/`/`frontend/`/`terraform/` → in `pinch`:
   `git add <submodule> && git commit -m "Bump … submodule" && git push`. Skipping the second step leaves
   `install.sh` checking out stale code.
