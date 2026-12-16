@@ -1,8 +1,9 @@
 # 0001. Code review agent in GitHub Actions
 
-- **Status:** Accepted
+- **Status:** Implemented
 - **Date:** 2026-12-16
-- **Implemented in:** —
+- **Implemented in:** maciej-jedral/pinch-backend#6, maciej-jedral/pinch-backend#8,
+  maciej-jedral/pinch-frontend#4; verified on pinch-backend#7 and pinch-frontend#5
 
 ## Problem
 
@@ -125,7 +126,7 @@ them); write the summary with `gh pr comment --edit-last --create-if-none`, so i
       (`pinch-backend: .github/review-rules.md`)
 - [x] T6. User merges the backend PR (the action refuses to run on a PR that changes its own workflow
       file); verify on a demo PR (R1–R9); tune the prompt
-- [ ] T7. Caller workflow and review rules on a branch, PR (`pinch-frontend: .github/...`); user merges;
+- [x] T7. Caller workflow and review rules on a branch, PR (`pinch-frontend: .github/...`); user merges;
       verify on a demo PR
-- [ ] T8. Update `AGENTS.md` in meta, backend and frontend to describe the reviewer
-- [ ] T9. User merges both PRs; bump submodules in the meta repo; set this spec to `Implemented`
+- [x] T8. Update `AGENTS.md` in meta, backend and frontend to describe the reviewer
+- [x] T9. User merges both PRs; bump submodules in the meta repo; set this spec to `Implemented`
