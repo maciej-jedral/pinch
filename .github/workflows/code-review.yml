@@ -25,13 +25,13 @@ jobs:
       id-token: write # exchanged for the Claude GitHub App token
     steps:
       # Comment-triggered runs start on main; review the PR's code instead.
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           ref: refs/pull/${{ inputs.pr_number }}/head
           fetch-depth: 1
 
       # AGENTS.md, ADRs, specs, domain model and the prompt.
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           repository: maciej-jedral/pinch
           ref: main
