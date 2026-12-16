@@ -13,7 +13,7 @@ MIT repos under `github.com/maciej-jedral`, linked as git submodules of this met
 
 | Repo | Holds | Live |
 |---|---|---|
-| `pinch` (this) | `docker-compose.yml`, `install.sh`, `docs/domain/`, `docs/adr/`, `docs/specs/`, this file | — |
+| `pinch` (this) | `docker-compose.yml`, `install.sh`, `docs/domain/`, `docs/adr/`, `docs/specs/`, `.github/` (shared code review), this file | — |
 | `pinch-backend` → `backend/` | Symfony 7.4 / PHP 8.4 on FrankenPHP; Dockerfile, deploy workflow | `https://api.pinchapp.fyi` |
 | `pinch-frontend` → `frontend/` | Next.js 16 (App Router, TS strict, Tailwind v4) on Vercel | `https://pinchapp.fyi` |
 | `pinch-terraform` → `terraform/` | AWS EC2 + Neon Postgres + Porkbun DNS, Terraform via `./tf` (Docker) | — |
@@ -21,6 +21,13 @@ MIT repos under `github.com/maciej-jedral`, linked as git submodules of this met
 Local dev: `./install.sh` once, then `docker compose up -d` (Postgres 18, backend on :8000, frontend on
 :3000). The homepage fetches `GET /api/hello`, which does a `SELECT 1`; `GET /api/health` is a DB-free
 liveness probe. That is the entire app.
+
+**AI code review** on backend and frontend PRs: Claude reviews when a PR is opened non-draft or marked
+ready, and again when the owner comments `@claude review`; pushes trigger nothing. Each repo's
+`.github/workflows/code-review.yml` (triggers) calls `.github/workflows/code-review.yml` here (the job);
+the prompt is `.github/code-review/prompt.md`, repo-specific rules are each repo's `.github/review-rules.md`.
+Auth: `CLAUDE_CODE_OAUTH_TOKEN` secret (subscription token) in both repos. Spec:
+`docs/specs/0001-code-review-agent.md`.
 
 ## Rules for agents
 

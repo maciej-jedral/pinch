@@ -123,7 +123,7 @@ them); write the summary with `gh pr comment --edit-last --create-if-none`, so i
 - [x] T4. Caller workflow on a branch, PR (`pinch-backend: .github/workflows/code-review.yml`)
 - [x] T5. Backend review rules, starting with a few drawn from `backend/AGENTS.md`
       (`pinch-backend: .github/review-rules.md`)
-- [ ] T6. User merges the backend PR (the action refuses to run on a PR that changes its own workflow
+- [x] T6. User merges the backend PR (the action refuses to run on a PR that changes its own workflow
       file); verify on a demo PR (R1–R9); tune the prompt
 - [ ] T7. Caller workflow and review rules on a branch, PR (`pinch-frontend: .github/...`); user merges;
       verify on a demo PR
