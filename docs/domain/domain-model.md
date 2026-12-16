@@ -4,7 +4,9 @@ Pinch records what a person eats and adds up its nutrition. This file defines th
 every entity, API field, UI label and calculation uses these terms.
 
 **Scope.** A Portion records what was eaten, not a plan. There are no meal slots (breakfast, lunch, …).
-The model has no User: ownership is outside the domain.
+The model has no User: ownership is outside the domain. It is one bounded context, `Nutrition`
+(`backend/src/Nutrition/`); when and where to split it:
+[backend ADR 0007](../../backend/docs/adr/0007-layers-inside-bounded-contexts.md) → Consequences.
 
 ## Model
 
