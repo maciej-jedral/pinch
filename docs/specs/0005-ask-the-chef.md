@@ -237,9 +237,9 @@ No notice in the UI in this slice.
   the heart of the product, yet simple and classy like the rest of the page (calm, light, few details). Local branch
   `prototype/chef-hat`, never pushed. The user picks; record the choice and why in this spec (`Design →
   Frontend`).
-- [ ] T2. Backend ADR 0008, Assistant as a bounded context and the context-to-context rule
+- [x] T2. Backend ADR 0008, Assistant as a bounded context and the context-to-context rule
   (`pinch-backend: docs/adr/0008-assistant-context.md`).
-- [ ] T3. Domain model: an **Assistant** section defining Chef, Ask, Chef Reply, Action, Caller, and the
+- [x] T3. Domain model: an **Assistant** section defining Chef, Ask, Chef Reply, Action, Caller, and the
   scope note that the model now has two contexts (`pinch: docs/domain/domain-model.md`).
 - [ ] T4. `ListMealOutlines` with a test (`pinch-backend: src/Nutrition/Application/ListMealOutlines/`).
 - [ ] T5. Assistant context, test-first: Domain, ports, `AskChef`, Groq adapters, `NutritionMealCatalog`,

@@ -4,9 +4,14 @@ Pinch records what a person eats and adds up its nutrition. This file defines th
 every entity, API field, UI label and calculation uses these terms.
 
 **Scope.** A Portion records what was eaten, not a plan. There are no meal slots (breakfast, lunch, …).
-The model has no User: ownership is outside the domain. It is one bounded context, `Nutrition`
-(`backend/src/Nutrition/`); when and where to split it:
-[backend ADR 0007](../../backend/docs/adr/0007-layers-inside-bounded-contexts.md) → Consequences.
+The model has no User: ownership is outside the domain. It has two bounded contexts:
+
+- **Nutrition** (`backend/src/Nutrition/`) — Foods, Meals, Portions and their nutrition: everything from
+  [Model](#model) to [Glossary](#glossary). When and where to split it:
+  [backend ADR 0007](../../backend/docs/adr/0007-layers-inside-bounded-contexts.md) → Consequences.
+- **Assistant** (`backend/src/Assistant/`) — the Chef, who answers what a person asks for: see
+  [Assistant](#assistant). It reads Meals from Nutrition and never changes them; Nutrition does not know it
+  exists ([backend ADR 0008](../../backend/docs/adr/0008-assistant-context.md)).
 
 ## Model
 
@@ -192,3 +197,65 @@ _Avoid_: mandatory nutrient, core nutrient, macro
 
 **Nutrient Amount** — how much of one Nutrient a Food has per 100 of its unit.
 _Avoid_: nutrition value, nutrition fact
+
+## Assistant
+
+A person Asks the Chef, by voice or in writing; the Chef answers with a Chef Reply that says what it heard
+and what to do. The Chef sees each Meal's name and the names of its Ingredients' Foods, and nothing else.
+
+```mermaid
+classDiagram
+    direction LR
+
+    class Ask {
+        words : spoken or typed
+    }
+
+    class ChefReply {
+        <<value object>>
+        heard : the words as understood
+        message : none yet
+    }
+
+    class Action {
+        <<interface>>
+    }
+
+    class SearchMeals {
+        <<value object>>
+        mealIds : best first
+    }
+
+    Ask --> ChefReply : answered by
+    ChefReply "1" *-- "0..*" Action : asks to
+    Action <|.. SearchMeals
+```
+
+Rules:
+
+- A Chef Reply names only Meals that exist; anything else the Chef names is dropped.
+- A request that is not about food gets a Chef Reply with no Actions.
+- An Ask with no words (silence) gets an empty `heard` and no Actions; the Chef is not asked.
+- A Caller may Ask only as often as the usage policy allows.
+
+**Chef** — the one who answers an Ask: understands Polish or English, spoken or typed, and turns it into
+Actions. Today an AI model; which one is not part of the model.
+_Avoid_: assistant, bot, AI, agent
+
+**Ask** — one request to the Chef: what a person said or typed, as one piece. There is no conversation:
+each Ask stands alone.
+_Avoid_: query, prompt, message, command
+
+**Chef Reply** — the Chef's answer to one Ask: `heard` (the words as understood: the transcript, or the
+typed text), its Actions in order, and a `message` for a written or spoken answer, which is always empty
+for now.
+_Avoid_: response, answer, result
+
+**Action** — one thing a Chef Reply asks the app to do. Each kind has its own fields; a client acts on the
+kinds it knows and ignores the rest. The only kind today is **Search Meals**: show these Meals, best match
+first (possibly none).
+_Avoid_: command, intent, tool call
+
+**Caller** — who is Asking, as far as limits are concerned. Today the client's IP address; later a person
+with an account. Opaque to everything except the usage policy, which decides how often a Caller may Ask.
+_Avoid_: user, client, requester
