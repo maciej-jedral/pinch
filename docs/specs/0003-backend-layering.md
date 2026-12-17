@@ -1,6 +1,6 @@
 # 0003. Backend layering: bounded contexts, layers, deptrac
 
-- **Status:** Accepted
+- **Status:** Implemented
 - **Date:** 2026-12-16
 - **Implemented in:** maciej-jedral/pinch-backend#10 and meta-repo commits (hook, docs)
 
@@ -110,4 +110,4 @@ All from the grilling on 2026-12-16; the lasting ones are in
       (`pinch-backend`); open the PR, confirm R5
 - [x] T5. Hook: `.claude/hooks/backend-deptrac.sh`, `.claude/settings.json`; meta `AGENTS.md` hooks line;
       `docs/domain/domain-model.md` Scope: one context, link to ADR 0007's split triggers (`pinch`); verify R6
-- [ ] T6. User: merge the backend PR. Bump the backend submodule; set this spec to `Implemented`
+- [x] T6. User: merge the backend PR. Bump the backend submodule; set this spec to `Implemented`
