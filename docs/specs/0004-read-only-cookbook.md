@@ -328,7 +328,7 @@ Errors: `404` `{ "error": "Meal not found" }` for an unknown or malformed id.
 - [x] T8. Update `backend/AGENTS.md` (Nutrition is no longer empty; routes; `UI/Cli`; migrations are the
   only source of the schema, `schema:validate` differences expected; ids passed into the Domain) and the
   README's *Operations* (running the import in production); open the backend PR.
-- [ ] T9. User merges the backend PR; run the import in production; check `GET /api/meals`.
+- [x] T9. User merges the backend PR; run the import in production; check `GET /api/meals`.
 - [x] T10. Frontend data layer and formatting with tests (`pinch-frontend: src/lib/meals.ts`,
   `src/lib/format.ts`).
 - [x] T11. Route group, layout, pages, not-found and the unavailable state (`pinch-frontend:
