@@ -1,8 +1,9 @@
 # 0004. Read-only cookbook
 
-- **Status:** Accepted
+- **Status:** Implemented
 - **Date:** 2026-12-17
-- **Implemented in:** —
+- **Implemented in:** [pinch-backend#12](https://github.com/maciej-jedral/pinch-backend/pull/12),
+  [pinch-frontend#10](https://github.com/maciej-jedral/pinch-frontend/pull/10)
 
 ## Problem
 
@@ -337,5 +338,5 @@ Errors: `404` `{ "error": "Meal not found" }` for an unknown or malformed id.
 - [x] T13. App-wide: icons, manifest, viewport, light-only `globals.css`; remove the hello card
   (`pinch-frontend: src/app/`, `src/components/`, `src/lib/`).
 - [x] T14. Walk the manual verification on the Vercel preview; fix what breaks.
-- [ ] T15. Update `frontend/AGENTS.md`, the meta `AGENTS.md` ("That is the entire app") and the domain model if
+- [x] T15. Update `frontend/AGENTS.md`, the meta `AGENTS.md` ("That is the entire app") and the domain model if
   anything else in it changed; open the frontend PR; user merges; bump both submodules in `pinch`.
