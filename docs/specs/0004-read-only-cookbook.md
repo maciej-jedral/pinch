@@ -329,12 +329,12 @@ Errors: `404` `{ "error": "Meal not found" }` for an unknown or malformed id.
   only source of the schema, `schema:validate` differences expected; ids passed into the Domain) and the
   README's *Operations* (running the import in production); open the backend PR.
 - [ ] T9. User merges the backend PR; run the import in production; check `GET /api/meals`.
-- [ ] T10. Frontend data layer and formatting with tests (`pinch-frontend: src/lib/meals.ts`,
+- [x] T10. Frontend data layer and formatting with tests (`pinch-frontend: src/lib/meals.ts`,
   `src/lib/format.ts`).
-- [ ] T11. Route group, layout, pages, not-found and the unavailable state (`pinch-frontend:
+- [x] T11. Route group, layout, pages, not-found and the unavailable state (`pinch-frontend:
   src/app/(cookbook)/`).
-- [ ] T12. Port the components from the prototype, with tests (`pinch-frontend: src/components/cookbook/`).
-- [ ] T13. App-wide: icons, manifest, viewport, light-only `globals.css`; remove the hello card
+- [x] T12. Port the components from the prototype, with tests (`pinch-frontend: src/components/cookbook/`).
+- [x] T13. App-wide: icons, manifest, viewport, light-only `globals.css`; remove the hello card
   (`pinch-frontend: src/app/`, `src/components/`, `src/lib/`).
 - [ ] T14. Walk the manual verification on the Vercel preview; fix what breaks.
 - [ ] T15. Update `frontend/AGENTS.md`, the meta `AGENTS.md` ("That is the entire app") and the domain model if
