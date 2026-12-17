@@ -303,11 +303,11 @@ Errors: `404` `{ "error": "Meal not found" }` for an unknown or malformed id.
 
 ## Tasks
 
-- [ ] T1. Close the prototype: in `frontend/`, switch from `prototype/cookbook` to `main`; on a docs
+- [x] T1. Close the prototype: in `frontend/`, switch from `prototype/cookbook` to `main`; on a docs
   branch, set spec 0001 to `Implemented` (code on the local branch `prototype/cookbook`, never pushed)
   and open a PR with only that file (`pinch-frontend: docs/specs/0001-…`).
-- [ ] T2. Visual-language ADR (`pinch-frontend: docs/adr/0004-visual-language.md`).
-- [ ] T3. Domain model update: Measure has an identity inside Food; Measure names unique per Food, never
+- [x] T2. Visual-language ADR (`pinch-frontend: docs/adr/0004-visual-language.md`).
+- [x] T3. Domain model update: Measure has an identity inside Food; Measure names unique per Food, never
   `g` or `ml` (a Food invariant); Food names unique (a catalog rule, not a Food invariant); Ingredient
   keeps its order; Preparation required, as ordered steps. Nutrient code and position stay out: they are
   storage and display details (`pinch: docs/domain/domain-model.md`).

@@ -23,11 +23,12 @@ classDiagram
     class Meal {
         name
         yield : N servings
-        preparation : text, optional
+        preparation : ordered steps
         nutritionPerServing()
     }
 
     class Ingredient {
+        position : order in the Meal
         quantity : g/ml or a Measure
     }
 
@@ -37,7 +38,7 @@ classDiagram
     }
 
     class Measure {
-        <<value object>>
+        <<entity inside Food>>
         name : egg, clove, tbsp
         amount : in the Food's unit
     }
@@ -68,8 +69,17 @@ Enforced by the aggregate on every change.
 - **Food** reports all six Standard Nutrients: Energy (kcal), Protein, Carbohydrate, Sugar, Fat, Fibre (g).
   Any other Nutrient (Salt, Vitamin D, …) is present only when known.
 - **Food** reports each Nutrient at most once.
-- **Meal** has at least one Ingredient and a yield of at least one serving.
+- **Food** has no two Measures whose names differ only in case, and no Measure named `g` or `ml`
+  ("3 g" would be ambiguous).
+- **Meal** has at least one Ingredient, a yield of at least one serving and a Preparation of at least one
+  step.
+- **Meal** keeps its Ingredients in order, and an Ingredient given in a Measure uses one of its own
+  Food's Measures.
 - **Portion** is of exactly one thing: a Meal or a Food.
+
+Catalog rules, checked across Foods rather than by one aggregate:
+
+- Food names are unique, ignoring case.
 
 ## Nutrition rules
 
@@ -159,7 +169,8 @@ fixed. Eaten on its own (a Portion of egg) or inside a Meal (as an Ingredient).
 _Avoid_: ingredient, product, item, grocery
 
 **Measure** — a household way of counting a Food, defined in its unit: "1 egg = 50 g", "1 clove = 5 g".
-A Food can have several. Ingredients and Portions can be given in Measures.
+A Food can have several, each with its own identity inside the Food, so an Ingredient or a Portion keeps
+pointing to it when it is renamed. Ingredients and Portions can be given in Measures.
 _Avoid_: piece, household unit, serving size
 
 **Portion** — a quantity of a Meal or a Food eaten on a date. The thing on the calendar.
@@ -168,8 +179,8 @@ _Avoid_: meal, entry, intake, log, serving
 **Serving** — the unit a Meal is measured in, not a concept of its own. A Meal yields N servings; a Portion
 of a Meal is, for example, 1.5 servings.
 
-**Preparation** — the optional how-to text on a Meal (steps, oven temperature). Free text; nutrition does
-not depend on it.
+**Preparation** — the how-to on a Meal: one or more steps of free text, in order (oven temperature goes in
+a step). Every Meal has one. Steps are numbered by their order; nutrition does not depend on it.
 _Avoid_: recipe, instructions, method
 
 **Nutrient** — a kind of value reported about a Food, with a unit: Protein (g), Vitamin D (µg).
