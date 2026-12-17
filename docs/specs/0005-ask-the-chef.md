@@ -62,13 +62,17 @@ goes through.
 **Frontend**
 
 - **R8.** The search field's placeholder reads *Search or ask the chef…*; a chef's-hat button sits at its
-  right end, named "Ask the chef" for screen readers. `/`, ↑ ↓ and Esc work as today.
+  right end, named "Ask the chef" for screen readers. `/`, ↑ ↓ and Esc work as today. When the field is
+  focused and empty, a small card under the hat, its arrow pointing at it, reads *Tap the hat and tell the
+  chef what you're in the mood for.*, until this browser has asked the chef once.
 - **R9.** Typing filters names instantly, as today. While the field holds text, the list ends with a row
   *Ask the chef: "…"* (with the hat and ↵); when no name matches, it is the only row. Enter in the field,
   or choosing the row, sends the text to the chef. ↑ ↓ reach the row like a Meal.
-- **R10.** Tapping the hat asks for the microphone and starts recording; the hat shows it is listening and
-  the field reads *Listening…*. Tapping again, or 15 seconds, stops it and sends the audio. While the
-  chef works, the hat shows a quiet thinking state.
+- **R10.** Tapping the hat asks for the microphone and starts recording; the hat turns violet and, in
+  place of the field's text, a row of dots rises and falls with the voice (screen readers hear
+  *Listening…*). Tapping the hat again, a click anywhere else, or 15 seconds stops it and sends the audio;
+  that click does nothing else. Esc stops it and sends nothing. While the chef works, the hat shows a
+  quiet thinking state.
 - **R11.** A reply with a `searchMeals` Action shows only those Meals, in the chef's order, ignoring ids
   the page does not know. Above the list one line reads *"heard" · N meals* (*1 meal*, *no meals*) with a
   × that clears it; Esc clears it too. From md up, the detail pane at `/` shows the first match.
@@ -140,10 +144,38 @@ The browser calls the API directly (CORS), not through Vercel, so the backend se
 - `src/lib/chef.ts`: `askChef(text | Blob)` → a typed result: `reply`, `resting` (429), `off` (503 or
   network). Types mirror the Chef Reply; unknown Action types are kept out.
 - `src/components/cookbook/ChefHat.tsx`: the hat, drawn like `Logo` and `PlateIcon` (32×32, 1.5 stroke,
-  `currentColor`), with rest, listening and thinking states; final drawing from the T1 prototype.
+  `currentColor`), with rest, listening and thinking states; final drawing from the T1 prototype (below).
 - `src/components/cookbook/useRecorder.ts`: `MediaRecorder`, WebM where supported, else MP4 (Safari);
-  stops at 15 s.
-- `MealList.tsx`: the hat in the field, the "Ask the chef" row, the reply line, and the chef's result
+  stops at 15 s; also gives the voice level for the dots (`AnalyserNode` on the same stream).
+- `src/components/cookbook/VoiceDots.tsx`: the dots shown in the field while listening.
+
+**Chosen in the T1 prototype** (local branch `prototype/chef-hat` in `frontend/`, commit `ba14bb3`; the
+user picked from four hats on 2026-12-17):
+
+- **The hat is "one line"**: the toque drawn as one continuous outline with a band line, no separate band
+  box. Chosen over a classic three-puff toque, a tall pleated hat and a toque in a ring: it is the
+  calmest and closest to the logo's single line. 36 px in the field (a finger-sized button), `neutral-400`
+  at rest, darker on hover.
+- **Listening**: the hat turns brand violet and stays still; the motion is in the field, where the
+  placeholder was: seven 6 px violet dots that rise up to 7 px with the microphone level, the middle dots
+  following low voice frequencies and the outer ones higher, so the row moves from the centre out. Without
+  a level (not granted yet) they run a slow wave. Chosen over a moving hat because one thing moves at a
+  time, and the dots following the voice show the microphone really hears you. Typed text is hidden
+  while listening and comes back after.
+- **Thinking**: the outline fades to 30 % and a short stroke travels slowly round it (2.4 s a lap).
+- **A click outside sends** rather than cancels: someone who spoke and taps away is done, and losing
+  what they said is worse than an early send. It listens for a click, not a touch, so scrolling the list
+  while talking sends nothing, and the click is swallowed (it does not open a Meal). Esc cancels.
+- **The first-use hint** is a white card with a thin border and a soft shadow, under the hat with a small
+  arrow pointing up at it, floating over the list. Under the hat because to its right is the screen edge
+  on phones and the Meal title on desktop, and above it is the logo. Shown on focus while the field is
+  empty, until the chef has been asked once (`localStorage`). English only for now; translations later.
+- **The reply line's ×** is a drawn 16 px ×, in the same thin line, centred under the hat.
+- **Sizes around it**: the logo goes from 32 to 40 px (the wordmark from `text-base` to `text-lg`) so it
+  stays above the hat in weight; the servings plate from 24 to 28 px, so its line is not much thinner
+  than the hat's.
+- No motion under `prefers-reduced-motion`: the dots stand still, the hat only changes colour.
+- `MealList.tsx`: the hat in the field, the hint card, the "Ask the chef" row, the reply line, and the chef's result
   replacing the name filter while present. `searchMeals` (the name filter) is unchanged.
 - `Cookbook.tsx`: the first shown Meal at `/` follows the chef's result on md+ (R11).
 
@@ -200,7 +232,7 @@ No notice in the UI in this slice.
 
 ## Tasks
 
-- [ ] T1. Chef's-hat prototype: 3–4 hat designs at real size in the search field, at rest, listening and
+- [x] T1. Chef's-hat prototype: 3–4 hat designs at real size in the search field, at rest, listening and
   thinking, plus the "Ask the chef" row, switchable by `?variant=` on `/`. The user's brief: the hat is
   the heart of the product, yet simple and classy like the rest of the page (calm, light, few details). Local branch
   `prototype/chef-hat`, never pushed. The user picks; record the choice and why in this spec (`Design →
