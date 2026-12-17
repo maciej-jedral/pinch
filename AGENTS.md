@@ -19,9 +19,12 @@ MIT repos under `github.com/maciej-jedral`, linked as git submodules of this met
 | `pinch-terraform` → `terraform/` | AWS EC2 + Neon Postgres + Porkbun DNS, Terraform via `./tf` (Docker) | — |
 
 Local dev: `./install.sh` once, then `docker compose up -d` (Postgres 18, backend on :8000, frontend on
-:3000). The app is a read-only cookbook: the homepage lists Meals from `GET /api/meals`,
+:3000). The app is a cookbook with a chef: the homepage lists Meals from `GET /api/meals`,
 `/meals/{id}` shows one from `GET /api/meals/{id}` with its nutrition per serving, calculated in the backend
-domain. `install.sh` migrates the database and loads the Meals with `bin/console app:import-meals
+domain. The search field also asks the chef (spec 0005): typed or spoken requests go from the browser to
+`POST /api/chef` (backend context Assistant, Groq for speech and the chat model), which answers with the
+Meals that match. Locally the chef needs a Groq key in `backend/.env.dev.local`; without one it is "off"
+and the rest works. `install.sh` migrates the database and loads the Meals with `bin/console app:import-meals
 data/meals.json`, which only fills an empty database. `GET /api/hello` (a `SELECT 1`) and `GET /api/health` (DB-free) remain.
 
 **AI code review** on backend and frontend PRs: Claude reviews when a PR is opened non-draft or marked

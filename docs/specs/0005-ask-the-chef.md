@@ -1,8 +1,9 @@
 # 0005. Ask the chef
 
-- **Status:** Accepted
+- **Status:** Implemented
 - **Date:** 2026-12-17
-- **Implemented in:** —
+- **Implemented in:** [pinch-backend#13](https://github.com/maciej-jedral/pinch-backend/pull/13),
+  [pinch-frontend#12](https://github.com/maciej-jedral/pinch-frontend/pull/12)
 
 ## Problem
 
@@ -270,8 +271,10 @@ No notice in the UI in this slice.
 - [x] T9. Frontend: `chef.ts`, `ChefHat`, `useRecorder`, `MealList` and `Cookbook` changes, tests
   (`pinch-frontend: src/lib/`, `src/components/cookbook/`). PR
   [pinch-frontend#12](https://github.com/maciej-jedral/pinch-frontend/pull/12).
-- [ ] T10. User sets `NEXT_PUBLIC_API_URL` in Vercel (production and preview) and redeploys; Claude gives
-  numbered steps. Walk the manual verification on the preview; fix what breaks.
-- [ ] T11. Update `frontend/AGENTS.md` (and `docs/design.md` if PR #11 has merged) and the meta
+- [x] T10. User sets `NEXT_PUBLIC_API_URL` in Vercel (production and preview) and redeploys; Claude gives
+  numbered steps. Walk the manual verification on the preview; fix what breaks. Done 2026-12-17: the
+  user checked the browsers; the reply line's count, a recorder that fails to start and a fetch timeout
+  were fixed on the way.
+- [x] T11. Update `frontend/AGENTS.md` (and `docs/design.md` if PR #11 has merged) and the meta
   `AGENTS.md` (the app is no longer read-only); open the frontend PR; user merges; bump both submodules
-  in `pinch`.
+  in `pinch`. `docs/design.md` (still in open PR #11) was updated on its branch.
