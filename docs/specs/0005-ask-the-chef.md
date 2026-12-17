@@ -241,7 +241,7 @@ No notice in the UI in this slice.
   (`pinch-backend: docs/adr/0008-assistant-context.md`).
 - [x] T3. Domain model: an **Assistant** section defining Chef, Ask, Chef Reply, Action, Caller, and the
   scope note that the model now has two contexts (`pinch: docs/domain/domain-model.md`).
-- [ ] T4. `ListMealOutlines` with a test (`pinch-backend: src/Nutrition/Application/ListMealOutlines/`).
+- [x] T4. `ListMealOutlines` with a test (`pinch-backend: src/Nutrition/Application/ListMealOutlines/`).
 - [ ] T5. Assistant context, test-first: Domain, ports, `AskChef`, Groq adapters, `NutritionMealCatalog`,
   `IpRateLimitPolicy`, `ChefController`; `symfony/http-client` and `symfony/rate-limiter`; deptrac
   layers; env vars; choose the chat model; `deploy.yml` writes `GROQ_API_KEY` and widens CORS to previews
