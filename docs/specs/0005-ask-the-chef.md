@@ -52,7 +52,7 @@ goes through.
   ("something with egg") finds Meals made with Egg. Ids the chef invents are dropped.
 - **R4.** For a request that is not about food ("what's the weather?"), `actions` is empty.
 - **R5.** Audio with no speech gives `heard: ""` and no Actions, without calling the chef.
-- **R6.** A Caller (today: the client IP) gets at most 10 requests a minute and 50 a day; beyond that the
+- **R6.** A Caller (today: the client IP) gets at most 10 requests a minute and 20 a day; beyond that the
   endpoint returns `429` without calling Groq. Which Caller is asking and what it may use is decided in
   one place, `ChefUsagePolicy`.
 - **R7.** When Groq refuses for its own rate limit, the endpoint returns `429`. When the key is missing or
@@ -205,6 +205,13 @@ No notice in the UI in this slice.
   Meals, and it will grow its own concepts (conversation, quotas). It reads Meals only through
   `MealCatalog` and one Nutrition use case. Recorded in backend ADR 0008, which also adds the
   context-to-context rule ADR 0007 does not have.
+- **Chat model `openai/gpt-oss-120b`** (T5, 2026-12-17) — of Groq's three chat models with tool use,
+  it gave the best picks on the smoke-test requests and was the only one that never failed to call a tool
+  ("makaron" made `gpt-oss-20b` and `qwen3.8-27b` answer `400 tool_use_failed`); ~0.6–1.8 s an Ask.
+- **20 Asks a day per IP, not 50** (T5, 2026-12-17) — Groq's free tier allows each model 100 requests a
+  day and 8,000 tokens a minute for the whole account, about 100 Asks a day and 4–5 a minute for the
+  site; at 50 a day two visitors could use the day up. Beyond Groq's limit the page says the chef is
+  resting. Raising it means Groq's paid tier; nothing in the code changes.
 - **Limits as a policy port (Strategy)** — a single place to change who is limited and how; per-IP now,
   per-user later. Rejected: limiter attributes on the controller (scattered, IP-bound).
 - **Browser calls the API directly** — the rate limit needs the real client IP; a Vercel route in
@@ -244,12 +251,13 @@ No notice in the UI in this slice.
 - [x] T3. Domain model: an **Assistant** section defining Chef, Ask, Chef Reply, Action, Caller, and the
   scope note that the model now has two contexts (`pinch: docs/domain/domain-model.md`).
 - [x] T4. `ListMealOutlines` with a test (`pinch-backend: src/Nutrition/Application/ListMealOutlines/`).
-- [ ] T5. Assistant context, test-first: Domain, ports, `AskChef`, Groq adapters, `NutritionMealCatalog`,
+- [x] T5. Assistant context, test-first: Domain, ports, `AskChef`, Groq adapters, `NutritionMealCatalog`,
   `IpRateLimitPolicy`, `ChefController`; `symfony/http-client` and `symfony/rate-limiter`; deptrac
   layers; env vars; choose the chat model; `deploy.yml` writes `GROQ_API_KEY` and widens CORS to previews
   (`pinch-backend: src/Assistant/`, `tests/Assistant/`, `config/`, `deptrac.yaml`, `.env`,
   `.github/workflows/deploy.yml`).
 - [ ] T6. Smoke test locally with the user's Groq key (user creates it; Claude gives numbered steps).
+  Typed requests done 2026-12-17 (key in `backend/.env.dev.local`); spoken ones with the real hat in T9.
 - [ ] T7. Update `backend/AGENTS.md` and the README's *Operations* (the key, the model, limits); open the
   backend PR.
 - [ ] T8. User adds the `GROQ_API_KEY` secret and merges the backend PR; check `POST /api/chef` in
