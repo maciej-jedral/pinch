@@ -145,7 +145,7 @@ The browser calls the API directly (CORS), not through Vercel, so the backend se
   (production and preview; the user sets it).
 - `src/lib/chef.ts`: `askChef(text | Blob)` → a typed result: `reply`, `resting` (429), `off` (503 or
   network). Types mirror the Chef Reply; unknown Action types are kept out.
-- `src/components/cookbook/ChefHat.tsx`: the hat, drawn like `Logo` and `PlateIcon` (32×32, 1.5 stroke,
+- `src/components/cookbook/ChefHat.tsx`: the hat, drawn like `Logo` (32×32, 1.5 stroke,
   `currentColor`), with rest, listening and thinking states; final drawing from the T1 prototype (below).
 - `src/components/cookbook/useRecorder.ts`: `MediaRecorder`, WebM where supported, else MP4 (Safari);
   stops at 15 s; also gives the voice level for the dots (`AnalyserNode` on the same stream).
@@ -174,8 +174,12 @@ user picked from four hats on 2026-12-17):
   empty, until the chef has been asked once (`localStorage`). English only for now; translations later.
 - **The reply line's ×** is a drawn 16 px ×, in the same thin line, centred under the hat.
 - **Sizes around it**: the logo goes from 32 to 40 px (the wordmark from `text-base` to `text-lg`) so it
-  stays above the hat in weight; the servings plate from 24 to 28 px, so its line is not much thinner
-  than the hat's.
+  stays above the hat in weight.
+- **The servings plate goes** (decided in T9 review, 2026-12-17): the Meal's heading is its name alone,
+  and the Ingredients tab ends with a quiet line *Serves 2*. Nutrition keeps *Per serving*, the domain
+  term, which *Serves 2* explains. `PlateIcon` is deleted, so the hat and the logo are the only drawn
+  icons.
+- **The thinking stroke is violet**, the faded outline grey (T9 review).
 - No motion under `prefers-reduced-motion`: the dots stand still, the hat only changes colour.
 - `MealList.tsx`: the hat in the field, the hint card, the "Ask the chef" row, the reply line, and the chef's result
   replacing the name filter while present. `searchMeals` (the name filter) is unchanged.
