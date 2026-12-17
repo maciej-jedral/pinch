@@ -258,7 +258,7 @@ No notice in the UI in this slice.
   `.github/workflows/deploy.yml`).
 - [ ] T6. Smoke test locally with the user's Groq key (user creates it; Claude gives numbered steps).
   Typed requests done 2026-12-17 (key in `backend/.env.dev.local`); spoken ones with the real hat in T9.
-- [ ] T7. Update `backend/AGENTS.md` and the README's *Operations* (the key, the model, limits); open the
+- [x] T7. Update `backend/AGENTS.md` and the README's *Operations* (the key, the model, limits); open the
   backend PR.
 - [ ] T8. User adds the `GROQ_API_KEY` secret and merges the backend PR; check `POST /api/chef` in
   production.
