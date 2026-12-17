@@ -260,14 +260,16 @@ No notice in the UI in this slice.
   layers; env vars; choose the chat model; `deploy.yml` writes `GROQ_API_KEY` and widens CORS to previews
   (`pinch-backend: src/Assistant/`, `tests/Assistant/`, `config/`, `deptrac.yaml`, `.env`,
   `.github/workflows/deploy.yml`).
-- [ ] T6. Smoke test locally with the user's Groq key (user creates it; Claude gives numbered steps).
-  Typed requests done 2026-12-17 (key in `backend/.env.dev.local`); spoken ones with the real hat in T9.
+- [x] T6. Smoke test locally with the user's Groq key (user creates it; Claude gives numbered steps).
+  Typed requests done 2026-12-17 (key in `backend/.env.dev.local`); spoken ones with the real hat in T9,
+  checked by the user the same day.
 - [x] T7. Update `backend/AGENTS.md` and the README's *Operations* (the key, the model, limits); open the
   backend PR.
 - [x] T8. User adds the `GROQ_API_KEY` secret and merges the backend PR; check `POST /api/chef` in
   production.
-- [ ] T9. Frontend: `chef.ts`, `ChefHat`, `useRecorder`, `MealList` and `Cookbook` changes, tests
-  (`pinch-frontend: src/lib/`, `src/components/cookbook/`).
+- [x] T9. Frontend: `chef.ts`, `ChefHat`, `useRecorder`, `MealList` and `Cookbook` changes, tests
+  (`pinch-frontend: src/lib/`, `src/components/cookbook/`). PR
+  [pinch-frontend#12](https://github.com/maciej-jedral/pinch-frontend/pull/12).
 - [ ] T10. User sets `NEXT_PUBLIC_API_URL` in Vercel (production and preview) and redeploys; Claude gives
   numbered steps. Walk the manual verification on the preview; fix what breaks.
 - [ ] T11. Update `frontend/AGENTS.md` (and `docs/design.md` if PR #11 has merged) and the meta
