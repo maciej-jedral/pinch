@@ -63,7 +63,7 @@ has nothing to show, while a Meal exercises Food, Measure, Nutrient Amount and I
 - **R7.** `/meals/{id}` shows that Meal's details: from `md` up beside the list with that Meal marked,
   below `md` alone with "← Meals". The browser back button returns to the list; an unknown id shows
   Next's not-found page.
-- **R8.** Everything in the prototype's final state (its spec's **Outcome**, rounds 1–7) behaves the same:
+- **R8.** Everything in the prototype's final state (its spec's **Outcome**, rounds 1–8) behaves the same:
   search with "No meals match" and "Clear search", tabs Ingredients · Preparation · Nutrition with the tab
   kept across Meals, numbered steps, the plate mark with the yield, the breakdown opening to the right
   with "→"/"←" without moving anything, pinned search and pinned Meal header on phones, the fade,
