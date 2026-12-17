@@ -59,12 +59,23 @@ if [ "$backend_ready" != "true" ]; then
   exit 1
 fi
 
+echo "==> Migrating the database"
+docker compose exec -T backend bin/console doctrine:migrations:migrate --no-interaction
+
+echo "==> Importing the Meals (only into an empty database)"
+meals=$(docker compose exec -T backend bin/console dbal:run-sql 'SELECT count(*) FROM meal' --force-fetch | grep -oE '^ +[0-9]+ *$' | tr -d ' ')
+if [ "$meals" = "0" ]; then
+  docker compose exec -T backend bin/console app:import-meals data/meals.json
+else
+  echo "==> Meals already there, leaving them alone"
+fi
+
 cat <<'EOF'
 
 Pinch is up:
 
   frontend  -> http://localhost:3000
-  backend   -> http://localhost:8000/api/hello
+  backend   -> http://localhost:8000/api/meals
 
 Run "docker compose logs -f" to follow logs, "docker compose down" to stop.
 EOF

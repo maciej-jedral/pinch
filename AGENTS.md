@@ -19,8 +19,10 @@ MIT repos under `github.com/maciej-jedral`, linked as git submodules of this met
 | `pinch-terraform` → `terraform/` | AWS EC2 + Neon Postgres + Porkbun DNS, Terraform via `./tf` (Docker) | — |
 
 Local dev: `./install.sh` once, then `docker compose up -d` (Postgres 18, backend on :8000, frontend on
-:3000). The homepage fetches `GET /api/hello`, which does a `SELECT 1`; `GET /api/health` is a DB-free
-liveness probe. That is the entire app.
+:3000). The app is a read-only cookbook: the homepage lists Meals from `GET /api/meals`,
+`/meals/{id}` shows one from `GET /api/meals/{id}` with its nutrition per serving, calculated in the backend
+domain. `install.sh` migrates the database and loads the Meals with `bin/console app:import-meals
+data/meals.json`, which only fills an empty database. `GET /api/hello` (a `SELECT 1`) and `GET /api/health` (DB-free) remain.
 
 **AI code review** on backend and frontend PRs: Claude reviews when a PR is opened non-draft or marked
 ready, and again when the owner comments `@claude review`; pushes trigger nothing. Each repo's
