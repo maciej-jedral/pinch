@@ -85,7 +85,9 @@ has nothing to show, while a Meal exercises Food, Measure, Nutrient Amount and I
   - **Ids** are UUID v7 strings, passed in by the caller (`new Food($id, …)`,
     `$food->addMeasure($id, …)`): the Domain generates none, so it needs no library and tests use fixed
     ids. `IdGenerator` is an
-    Application interface, implemented in Infrastructure with `symfony/uid`. ADR 0007 and `deptrac.yaml`
+    Application interface, implemented in Infrastructure with `symfony/uid`. *(Built in `Platform`, beside
+    a `Transaction` port for the import, as generic technical pieces per ADR 0007; a `NutrientRepository`
+    gives the import the stored Nutrients.)* ADR 0007 and `deptrac.yaml`
     stay as they are.
   - `Domain/Food/`: `Food` (id, name, `Unit` enum g|ml, Measures, Nutrient Amounts); `Measure` (id,
     name, amount in the Food's unit), part of the `Food` aggregate with an id so Ingredients (and later
@@ -139,6 +141,8 @@ has nothing to show, while a Meal exercises Food, Measure, Nutrient Amount and I
 | `meal` | `id` uuid PK, `name`, `yield` integer, `preparation` jsonb | `yield >= 1`; `preparation` a non-empty array (`jsonb_typeof = 'array'`, `jsonb_array_length >= 1`); name not unique |
 | `ingredient` | `id` uuid PK, `meal_id` → `meal`, `position` integer, `food_id` → `food`, `measure_id` (null), `amount` | `amount > 0`; unique (`meal_id`, `position`) `DEFERRABLE INITIALLY DEFERRED`, so a later reorder needs no migration; (`measure_id`, `food_id`) → `measure (id, food_id)`, so the Measure belongs to the Ingredient's Food; deleted with its Meal; a Food or Measure in use can't be deleted |
 
+Foreign keys that keep something in use from being deleted use the default `NO ACTION`: `RESTRICT`
+behaves the same here but raises SQLSTATE 23001, which DBAL doesn't map to a foreign-key violation.
 Every column is `NOT NULL` except `ingredient.measure_id`. Amounts are `numeric(10,3)`. `µ` is U+00B5
 (micro sign). Left out on purpose: owners/users, Portions, timestamps.
 
@@ -311,17 +315,17 @@ Errors: `404` `{ "error": "Meal not found" }` for an unknown or malformed id.
   `g` or `ml` (a Food invariant); Food names unique (a catalog rule, not a Food invariant); Ingredient
   keeps its order; Preparation required, as ordered steps. Nutrient code and position stay out: they are
   storage and display details (`pinch: docs/domain/domain-model.md`).
-- [ ] T4. Domain, test-first: `Nutrient`, `Food` + `Measure` + `NutrientAmount`, `Meal` + `Ingredient`,
+- [x] T4. Domain, test-first: `Nutrient`, `Food` + `Measure` + `NutrientAmount`, `Meal` + `Ingredient`,
   `Nutrition` and the calculations (`pinch-backend: src/Nutrition/Domain/`, `tests/Nutrition/Domain/`).
-- [ ] T5. Doctrine mapping, hand-written migration with the schema and the six Nutrients, `composer test`
+- [x] T5. Doctrine mapping, hand-written migration with the schema and the six Nutrients, `composer test`
   migrating the test database, `IdGenerator` with `symfony/uid`, repositories, tests for them and the
   constraints (`pinch-backend: composer.json`, `src/Nutrition/Infrastructure/`, `migrations/`,
   `tests/Nutrition/Infrastructure/`).
-- [ ] T6. Fixture file from the prototype's `seed.ts`; `ImportMeals` use case and `app:import-meals`
+- [x] T6. Fixture file from the prototype's `seed.ts`; `ImportMeals` use case and `app:import-meals`
   command with tests (`pinch-backend: data/meals.json`, `src/Nutrition/{Application,UI/Cli}/`).
-- [ ] T7. `ListMeals`, `GetMeal` and `MealsController` with `WebTestCase` tests
+- [x] T7. `ListMeals`, `GetMeal` and `MealsController` with `WebTestCase` tests
   (`pinch-backend: src/Nutrition/{Application,UI/Http}/`, `tests/Nutrition/UI/Http/`).
-- [ ] T8. Update `backend/AGENTS.md` (Nutrition is no longer empty; routes; `UI/Cli`; migrations are the
+- [x] T8. Update `backend/AGENTS.md` (Nutrition is no longer empty; routes; `UI/Cli`; migrations are the
   only source of the schema, `schema:validate` differences expected; ids passed into the Domain) and the
   README's *Operations* (running the import in production); open the backend PR.
 - [ ] T9. User merges the backend PR; run the import in production; check `GET /api/meals`.
