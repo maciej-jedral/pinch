@@ -108,10 +108,12 @@ The browser calls the API directly (CORS), not through Vercel, so the backend se
     `503` and `429`.
 - **Infrastructure** (`src/Assistant/Infrastructure/`)
   - `GroqSpeechToText`: `POST /openai/v1/audio/transcriptions`, model from `GROQ_TRANSCRIPTION_MODEL`
-    (default `whisper-large-v3-turbo`), no `language` parameter.
+    (default `whisper-large-v3-turbo`), no `language` parameter. `verbose_json`, dropping segments Whisper
+    marks as likely no speech (`no_speech_prob` ≥ 0.6), because Whisper invents words for silence (R5).
   - `GroqChef`: `POST /openai/v1/chat/completions`, model from `GROQ_CHAT_MODEL`, a system prompt
     holding the outlines, `tool_choice: required`, two tools: `search_meals(meal_ids: string[])` and
-    `not_about_food()`. The tool call becomes the Chef Reply. Each Action the chef learns later is one more
+    `not_about_food()`. The prompt names Meals by short keys (`M1`, `M2`, …) that `GroqChef` maps back to
+    ids, since models copy UUIDs badly. The tool call becomes the Chef Reply. Each Action the chef learns later is one more
     tool here and one more `Action` class.
   - `NutritionMealCatalog`: implements `MealCatalog` by calling a new Nutrition use case (below). It is
     the only place Assistant touches Nutrition.
