@@ -260,7 +260,7 @@ No notice in the UI in this slice.
   Typed requests done 2026-12-17 (key in `backend/.env.dev.local`); spoken ones with the real hat in T9.
 - [x] T7. Update `backend/AGENTS.md` and the README's *Operations* (the key, the model, limits); open the
   backend PR.
-- [ ] T8. User adds the `GROQ_API_KEY` secret and merges the backend PR; check `POST /api/chef` in
+- [x] T8. User adds the `GROQ_API_KEY` secret and merges the backend PR; check `POST /api/chef` in
   production.
 - [ ] T9. Frontend: `chef.ts`, `ChefHat`, `useRecorder`, `MealList` and `Cookbook` changes, tests
   (`pinch-frontend: src/lib/`, `src/components/cookbook/`).
