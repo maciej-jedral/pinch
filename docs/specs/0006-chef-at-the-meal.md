@@ -144,7 +144,7 @@ Questions go to Groq as in spec 0005; the conversation stays in the browser for 
 - [x] T1. Domain model: Conversation and Exchange in the Assistant section; the Ask glossary entry loses
   "There is no conversation"; the Chef sees a Meal's recipe when asked about it
   (`pinch: docs/domain/domain-model.md`).
-- [ ] T2. Backend, test-first: `Exchange`, `ChefReply::language`, `MealCatalog::recipe`, `Chef::answer`,
+- [x] T2. Backend, test-first: `Exchange`, `ChefReply::language`, `MealCatalog::recipe`, `Chef::answer`,
   `AskChefAboutMeal`, `GroqChef::answer`, `ChefController` routing, `chef.history_exchanges`
   (`pinch-backend: src/Assistant/`, `tests/Assistant/`, `config/services.yaml`).
 - [ ] T3. Smoke test locally with the real key; tune the prompt with the user on tone.
