@@ -1,8 +1,9 @@
 # 0006. Chef at the Meal
 
-- **Status:** Accepted
+- **Status:** Implemented
 - **Date:** 2026-12-18
-- **Implemented in:** —
+- **Implemented in:** [pinch-backend#14](https://github.com/maciej-jedral/pinch-backend/pull/14),
+  [pinch-frontend#14](https://github.com/maciej-jedral/pinch-frontend/pull/14)
 
 ## Problem
 
@@ -155,6 +156,6 @@ Questions go to Groq as in spec 0005; the conversation stays in the browser for 
 - [x] T4. Update `backend/AGENTS.md`; open the backend PR; user merges; check production.
 - [x] T5. Frontend: `chef.ts`, `useSpeech`, `useMealConversation`, `MealChef`, `MealDetail` and tests
   (`pinch-frontend: src/lib/`, `src/components/cookbook/`).
-- [ ] T6. Walk the manual verification on the preview with the user; fix what breaks.
-- [ ] T7. Update `frontend/AGENTS.md` (and `docs/design.md` if PR #11 has merged), the meta `AGENTS.md`;
+- [x] T6. Walk the manual verification on the preview with the user; fix what breaks.
+- [x] T7. Update `frontend/AGENTS.md` (and `docs/design.md` if PR #11 has merged), the meta `AGENTS.md`;
   open the frontend PR; user merges; bump both submodules in `pinch`; spec → Implemented.
