@@ -85,11 +85,14 @@ Enforced by the aggregate on every change.
 Catalog rules, checked across Foods rather than by one aggregate:
 
 - Food names are unique, ignoring case.
+- Food names are singular English: *Garlic*, not *garlic cloves* or *czosnek*.
 
 ## Nutrition rules
 
 - Nutrient Amounts are entered once, on the Food, per 100 g or 100 ml as printed on the label. Ingredient,
   Meal and Portion never store nutrition; they scale and sum per Nutrient.
+- Nutrient Amounts come from Pinch, never from the person adding a Food: a Food added through the app has
+  them estimated by the Chef, who also refuses things that are not food.
 - A quantity given in a Measure is converted to the Food's unit before scaling (3 egg × 50 g = 150 g).
 - A missing Nutrient Amount means unknown, not zero. Totals of a non-standard Nutrient are a lower bound and
   state their coverage ("Salt 2.25 g, from 1 of 3 Portions"). Standard Nutrient totals are always complete.

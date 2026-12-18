@@ -45,12 +45,14 @@ Meal from speech or a pasted recipe (spec 0008, next): that needs a form to fill
     the estimate is discarded; otherwise the Food is stored and returned with `201`.
   - The response body is the R1 shape plus `per100: { energy, protein, carbohydrate, sugar, fat, fibre }`.
   - The request carries no Nutrient Amounts; any sent are ignored.
+  - A name that is missing, blank or over 80 characters: `422 { "error": "…" }`.
 - **R3.** An estimate is checked before it is stored: every amount is a number ≥ 0, energy ≤ 900 kcal,
   sugar ≤ carbohydrate, protein + carbohydrate + fat + fibre ≤ 100 g, Measure names are not `g` or `ml`
   and amounts are > 0. An estimate that fails is not stored: `503 { "error": "…" }`.
 - **R4.** `POST /api/meals` with `{ "name", "servings", "ingredients": [{ "foodId", "amount", "measureId":
   string | null }], "steps": [string] }` stores a Meal and returns `201 { "id" }`. Caps: name 1–120
-  characters, servings 1–100, 1–40 Ingredients, 1–30 steps of 1–1000 characters each, amount > 0. A broken
+  characters, servings 1–100, 1–40 Ingredients, 1–30 steps of 1–1000 characters each, amount > 0 and ≤ 100 000 (the stored `numeric(10,3)` holds less
+  than ten million). A broken
   rule (the caps, the Meal invariants, an unknown Food, a Measure not of that Food) returns
   `422 { "error": "…" }` with a message a person can read, and nothing is stored.
 - **R5.** Per IP: 10 Meals a day, 10 Food estimates a day (only requests that reach the chef count). Over
@@ -102,8 +104,8 @@ Meal from speech or a pasted recipe (spec 0008, next): that needs a form to fill
   - Port `AddingPolicy` with `allowMeal(Caller)` and `allowFoodEstimate(Caller)` (IP inside, as in the
     Assistant).
   - Use cases `ListFoods`, `AddFood` (find by name → policy → estimate → R3 check → find by estimated name
-    → store, in one transaction) and `AddMeal` (policy → caps → load Foods and Measures → `new Meal` →
-    store).
+    → store; the last two in one transaction, so no database transaction stays open during the chef's call) and `AddMeal` (caps → load Foods and Measures → `new Meal` → policy →
+    store, so only a valid Meal counts).
 - **Nutrition, Infrastructure:** `GroqNutrientEstimator`: the same chat model, `tool_choice: required`,
   one tool `estimate(isFood, name, unit, per100{…six}, measures[{name, amount}])`; the prompt asks for
   typical values per 100 g/ml of the raw or as-sold Food. `IpAddingPolicy` with two `fixed_window`
@@ -122,7 +124,10 @@ Meal from speech or a pasted recipe (spec 0008, next): that needs a form to fill
   the list (R13).
 - `src/components/cookbook/FoodPicker.tsx`: the combobox (R9, R10), ARIA combobox pattern.
 - `src/components/cookbook/SortableList.tsx`: `@dnd-kit/core` + `@dnd-kit/sortable` with the handle,
-  pointer, touch and keyboard sensors (R11); used for both lists.
+  mouse and touch sensors (R11); used for both lists. The keyboard (Space, ↑/↓, Space) is handled on the
+  handle itself with an `aria-live` line, since dnd-kit's keyboard sensor moves by measured positions
+  that tests can't check.
+- `src/lib/revalidate.ts`: a server action that expires the Meal list's cache tag after a save (R13).
 - `ChefWelcome.tsx` and `MealList.tsx`: the + lines (R7).
 - The look follows `docs/design.md`: the thin lines and neutral greys already in use, no new colours.
 
@@ -174,19 +179,19 @@ Food; a Food added through the app has them estimated by the Chef. Food names ar
 
 ## Tasks
 
-- [ ] T1. Domain model: where Nutrient Amounts come from, English Food names
+- [x] T1. Domain model: where Nutrient Amounts come from, English Food names
   (`pinch: docs/domain/domain-model.md`).
-- [ ] T2. Backend ADR 0009 (`pinch-backend: docs/adr/0009-…`).
-- [ ] T3. Backend: move `GroqApi` to Platform with its own exceptions; Assistant adapters map them
+- [x] T2. Backend ADR 0009 (`pinch-backend: docs/adr/0009-…`).
+- [x] T3. Backend: move `GroqApi` to Platform with its own exceptions; Assistant adapters map them
   (`pinch-backend: src/Platform/`, `src/Assistant/Infrastructure/Groq/`, tests).
-- [ ] T4. Backend, test-first: `ListFoods`, `GET /api/foods` (`src/Nutrition/`, `tests/Nutrition/`).
-- [ ] T5. Backend, test-first: `NutrientEstimator`, `GroqNutrientEstimator`, `AddingPolicy`, `AddFood`,
+- [x] T4. Backend, test-first: `ListFoods`, `GET /api/foods` (`src/Nutrition/`, `tests/Nutrition/`).
+- [x] T5. Backend, test-first: `NutrientEstimator`, `GroqNutrientEstimator`, `AddingPolicy`, `AddFood`,
   `POST /api/foods`, limiters (`src/Nutrition/`, `config/packages/rate_limiter.yaml`, tests).
-- [ ] T6. Backend, test-first: `AddMeal`, `POST /api/meals` (`src/Nutrition/`, tests).
-- [ ] T7. Smoke test locally with the real key; tune the estimate prompt with the user.
+- [x] T6. Backend, test-first: `AddMeal`, `POST /api/meals` (`src/Nutrition/`, tests).
+- [x] T7. Smoke test locally with the real key; tune the estimate prompt with the user.
 - [ ] T8. Update `backend/AGENTS.md`; open the backend PR; review fixes and replies; user merges; check
   production.
-- [ ] T9. Frontend: `foods.ts`, `meals.ts` `addMeal`, `SortableList`, `FoodPicker`, `MealForm`,
+- [x] T9. Frontend: `foods.ts`, `meals.ts` `addMeal`, `SortableList`, `FoodPicker`, `MealForm`,
   `/meals/new`, the + lines, tests (`pinch-frontend: src/lib/`, `src/components/cookbook/`, `src/app/`).
 - [ ] T10. Walk the manual verification on the preview with the user; fix what breaks.
 - [ ] T11. Update `frontend/AGENTS.md`, `docs/design.md`, the meta `AGENTS.md`; open the frontend PR;
