@@ -24,7 +24,10 @@ Local dev: `./install.sh` once, then `docker compose up -d` (Postgres 18, backen
 domain. The search field also asks the chef (spec 0005): typed or spoken requests go from the browser to
 `POST /api/chef` (backend context Assistant, Groq for speech and the chat model), which answers with the
 Meals that match. On a Meal's page the chef answers spoken questions about that Meal (spec 0006): the
-answer shows and the browser reads it aloud; the Conversation stays in the browser. Locally the chef needs a Groq key in `backend/.env.dev.local`; without one it is "off"
+answer shows and the browser reads it aloud; the Conversation stays in the browser. Anyone can add a
+Meal at `/meals/new` (spec 0007): Ingredients come from the Food catalog (`GET /api/foods`), a missing
+Food is added by name (`POST /api/foods`) with its nutrition estimated by the chef on the server, and the
+Meal is saved with `POST /api/meals`; per-IP day limits only. Locally the chef needs a Groq key in `backend/.env.dev.local`; without one it is "off"
 and the rest works. `install.sh` migrates the database and loads the Meals with `bin/console app:import-meals
 data/meals.json`, which only fills an empty database. `GET /api/hello` (a `SELECT 1`) and `GET /api/health` (DB-free) remain.
 
