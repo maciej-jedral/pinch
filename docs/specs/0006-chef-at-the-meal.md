@@ -152,7 +152,7 @@ Questions go to Groq as in spec 0005; the conversation stays in the browser for 
   `AskChefAboutMeal`, `GroqChef::answer`, `ChefController` routing, `chef.history_exchanges`
   (`pinch-backend: src/Assistant/`, `tests/Assistant/`, `config/services.yaml`).
 - [x] T3. Smoke test locally with the real key; tune the prompt with the user on tone.
-- [ ] T4. Update `backend/AGENTS.md`; open the backend PR; user merges; check production.
+- [x] T4. Update `backend/AGENTS.md`; open the backend PR; user merges; check production.
 - [x] T5. Frontend: `chef.ts`, `useSpeech`, `useMealConversation`, `MealChef`, `MealDetail` and tests
   (`pinch-frontend: src/lib/`, `src/components/cookbook/`).
 - [ ] T6. Walk the manual verification on the preview with the user; fix what breaks.
