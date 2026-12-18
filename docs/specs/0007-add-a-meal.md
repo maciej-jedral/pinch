@@ -193,7 +193,7 @@ Food; a Food added through the app has them estimated by the Chef. Food names ar
   `POST /api/foods`, limiters (`src/Nutrition/`, `config/packages/rate_limiter.yaml`, tests).
 - [x] T6. Backend, test-first: `AddMeal`, `POST /api/meals` (`src/Nutrition/`, tests).
 - [x] T7. Smoke test locally with the real key; tune the estimate prompt with the user.
-- [ ] T8. Update `backend/AGENTS.md`; open the backend PR; review fixes and replies; user merges; check
+- [x] T8. Update `backend/AGENTS.md`; open the backend PR; review fixes and replies; user merges; check
   production.
 - [x] T9. Frontend: `foods.ts`, `meals.ts` `addMeal`, `SortableList`, `FoodPicker`, `MealForm`,
   `/meals/new`, the + lines, tests (`pinch-frontend: src/lib/`, `src/components/cookbook/`, `src/app/`).
