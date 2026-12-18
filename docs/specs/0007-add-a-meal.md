@@ -197,6 +197,6 @@ Food; a Food added through the app has them estimated by the Chef. Food names ar
   production.
 - [x] T9. Frontend: `foods.ts`, `meals.ts` `addMeal`, `SortableList`, `FoodPicker`, `MealForm`,
   `/meals/new`, the + lines, tests (`pinch-frontend: src/lib/`, `src/components/cookbook/`, `src/app/`).
-- [ ] T10. Walk the manual verification on the preview with the user; fix what breaks.
+- [x] T10. Walk the manual verification on the preview with the user; fix what breaks.
 - [ ] T11. Update `frontend/AGENTS.md`, `docs/design.md`, the meta `AGENTS.md`; open the frontend PR;
   review fixes and replies; user merges; bump both submodules in `pinch`; spec → Implemented.
