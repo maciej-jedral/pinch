@@ -1,8 +1,9 @@
 # 0008. The chef drafts the Meal
 
-- **Status:** Accepted
+- **Status:** Implemented
 - **Date:** 2026-12-18
-- **Implemented in:** —
+- **Implemented in:** [pinch-backend#16](https://github.com/maciej-jedral/pinch-backend/pull/16),
+  [pinch-frontend#18](https://github.com/maciej-jedral/pinch-frontend/pull/18)
 
 ## Problem
 
@@ -187,6 +188,6 @@ Recipes and speech go to Groq as in spec 0005; the draft stays in the browser.
 - [x] T8. Frontend: `chef.ts` `draftMeal`, `units.ts`, `useMealDraft`, `useRecorder` `maxMs`,
   `PotSpinner`, `DraftChef`, `MealForm` refactor and lock, `FoodPicker` starting text, tests
   (`pinch-frontend: src/lib/`, `src/components/cookbook/`).
-- [ ] T9. Walk the manual verification on the preview with the user; fix what breaks.
-- [ ] T10. Update `frontend/AGENTS.md`, `docs/design.md`, the meta `AGENTS.md`; open the frontend PR;
+- [x] T9. Walk the manual verification on the preview with the user; fix what breaks.
+- [x] T10. Update `frontend/AGENTS.md`, `docs/design.md`, the meta `AGENTS.md`; open the frontend PR;
   review fixes and replies; user merges; bump both submodules in `pinch`; spec → Implemented.
