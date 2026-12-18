@@ -58,4 +58,11 @@ Auth: `CLAUDE_CODE_OAUTH_TOKEN` secret (subscription token) in both repos. Spec:
   `install.sh` checking out stale code.
 - **Merging to `main` is releasing** for backend (Actions → deploy) and frontend (Vercel). Work on a
   branch and open a PR there; PRs run checks/previews only. The user merges PRs in the browser.
+- **A PR is handed over only when it is ready to merge.** After opening one, wait for the checks and the
+  AI code review (`gh pr checks <n> --watch`; the review lands about a minute after opening). Fix the
+  valid findings and push, then confirm the checks pass again. Reply under every inline review comment
+  (`gh api -X POST repos/maciej-jedral/<repo>/pulls/<n>/comments/<id>/replies -f body=…`) with what
+  was fixed, in which commit and with which test, or why it was not. Sign the reply `— Claude Code`.
+  Only then tell the user it can be merged. Pushes do not re-trigger the review; only the user's
+  `@claude review` comment does. The same reply rule applies to a code review you do yourself.
 - **Dashboards** (Vercel, Neon, Porkbun, AWS, GitHub settings) are the user's — hand them numbered steps.
