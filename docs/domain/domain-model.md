@@ -166,7 +166,8 @@ Derived values (computed, never stored):
 
 **Meal** — a named, reusable thing you eat: "spaghetti carbonara". Made of Ingredients and makes a yield
 of N servings; its nutrition is derived. What people call a recipe is a Meal with its Ingredients.
-_Avoid_: recipe, dish, template
+_Avoid_: recipe, dish, template (except the ways in to adding one, which say "recipe": "+ Add a recipe",
+"+ Add your own recipe", the form's heading "Add a recipe")
 
 **Ingredient** — a Food in a quantity, as part of a Meal. Not a thing on its own: the same egg is a Food in
 the catalog and an Ingredient in an omelette.
