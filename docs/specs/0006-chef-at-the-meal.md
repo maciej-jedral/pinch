@@ -115,6 +115,10 @@ Questions go to Groq as in spec 0005; the conversation stays in the browser for 
   recipe, and the prompt uses the backend's own data. Rejected: the browser sending the recipe.
 - **The browser keeps the conversation, the backend decides how much is used** — no server state, no
   accounts needed; widening the memory is one setting. The 20-exchange ceiling keeps requests bounded.
+- **The history is trusted only as far as the prompt** (review on backend #14) — the browser sends the
+  earlier answers, so a caller can forge "chef" turns to steer it off-topic. Known limit: the prompt says
+  its rules win over earlier turns, and the per-IP limits and length caps bound the cost. Rejected for now:
+  signing the answers or keeping the Conversation on the server (needs storage or a key per answer).
 - **Browser speech synthesis for the voice** — free, offline, no new provider; Polish and English voices
   exist on the common systems. Quality varies (natural on Apple and Android, plainer on some desktop
   Chrome/Linux). Rejected for now: paid TTS.
