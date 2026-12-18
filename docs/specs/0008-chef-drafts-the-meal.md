@@ -182,7 +182,7 @@ Recipes and speech go to Groq as in spec 0005; the draft stays in the browser.
   tests).
 - [x] T5. Backend, test-first: `DraftMeal`, `POST /api/chef/meal-draft` (`src/Assistant/`, tests).
 - [x] T6. Smoke test locally with the real key; tune the prompt with the user.
-- [ ] T7. Update `backend/AGENTS.md`; open the backend PR; review fixes and replies; user merges; check
+- [x] T7. Update `backend/AGENTS.md`; open the backend PR; review fixes and replies; user merges; check
   production.
 - [x] T8. Frontend: `chef.ts` `draftMeal`, `units.ts`, `useMealDraft`, `useRecorder` `maxMs`,
   `PotSpinner`, `DraftChef`, `MealForm` refactor and lock, `FoodPicker` starting text, tests
