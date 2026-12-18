@@ -141,7 +141,7 @@ Questions go to Groq as in spec 0005; the conversation stays in the browser for 
 
 ## Tasks
 
-- [ ] T1. Domain model: Conversation and Exchange in the Assistant section; the Ask glossary entry loses
+- [x] T1. Domain model: Conversation and Exchange in the Assistant section; the Ask glossary entry loses
   "There is no conversation"; the Chef sees a Meal's recipe when asked about it
   (`pinch: docs/domain/domain-model.md`).
 - [ ] T2. Backend, test-first: `Exchange`, `ChefReply::language`, `MealCatalog::recipe`, `Chef::answer`,
