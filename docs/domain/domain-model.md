@@ -201,7 +201,10 @@ _Avoid_: nutrition value, nutrition fact
 ## Assistant
 
 A person Asks the Chef, by voice or in writing; the Chef answers with a Chef Reply that says what it heard
-and what to do. The Chef sees each Meal's name and the names of its Ingredients' Foods, and nothing else.
+and what to do. An Ask is either about finding Meals, where the Chef sees each Meal's name and the names of
+its Ingredients' Foods and nothing else, or about one Meal, where the Chef sees that Meal's recipe (name,
+servings, Ingredients with quantities, Preparation, nutrition per serving) and the Conversation so far, and
+answers in words.
 
 ```mermaid
 classDiagram
@@ -214,7 +217,18 @@ classDiagram
     class ChefReply {
         <<value object>>
         heard : the words as understood
-        message : none yet
+        message : the answer in words, or none
+        language : of the message
+    }
+
+    class Conversation {
+        about : one Meal
+    }
+
+    class Exchange {
+        <<value object>>
+        heard
+        message
     }
 
     class Action {
@@ -229,6 +243,8 @@ classDiagram
     Ask --> ChefReply : answered by
     ChefReply "1" *-- "0..*" Action : asks to
     Action <|.. SearchMeals
+    Conversation "1" *-- "0..*" Exchange : oldest first
+    Ask --> Conversation : may continue
 ```
 
 Rules:
@@ -236,25 +252,35 @@ Rules:
 - A Chef Reply names only Meals that exist; anything else the Chef names is dropped.
 - A request that is not about food gets a Chef Reply with no Actions.
 - An Ask with no words (silence) gets an empty `heard` and no Actions; the Chef is not asked.
+- An Ask about a Meal gets a `message` in the language it was asked in, and no Actions. The Chef answers
+  about that Meal only and does not change it.
+- The Chef sees only the latest Exchanges of a Conversation; how many is a setting.
 - A Caller may Ask only as often as the usage policy allows.
 
 **Chef** — the one who answers an Ask: understands Polish or English, spoken or typed, and turns it into
 Actions. Today an AI model; which one is not part of the model.
 _Avoid_: assistant, bot, AI, agent
 
-**Ask** — one request to the Chef: what a person said or typed, as one piece. There is no conversation:
-each Ask stands alone.
+**Ask** — one request to the Chef: what a person said or typed, as one piece. An Ask for Meals stands
+alone; an Ask about a Meal may continue a Conversation.
 _Avoid_: query, prompt, message, command
 
 **Chef Reply** — the Chef's answer to one Ask: `heard` (the words as understood: the transcript, or the
-typed text), its Actions in order, and a `message` for a written or spoken answer, which is always empty
-for now.
+typed text), its Actions in order, and a `message`: the answer in words, with its `language` (`pl` or
+`en`), given only for an Ask about a Meal.
 _Avoid_: response, answer, result
 
 **Action** — one thing a Chef Reply asks the app to do. Each kind has its own fields; a client acts on the
 kinds it knows and ignores the rest. The only kind today is **Search Meals**: show these Meals, best match
 first (possibly none).
 _Avoid_: command, intent, tool call
+
+**Conversation** — the Asks about one Meal and their answers, as a list of Exchanges, oldest first. Kept by
+the client, not by Pinch: each Ask carries the Conversation so far.
+_Avoid_: chat, thread, session
+
+**Exchange** — one Ask about a Meal and the Chef's answer: what was heard and the `message`.
+_Avoid_: turn, message pair
 
 **Caller** — who is Asking, as far as limits are concerned. Today the client's IP address; later a person
 with an account. Opaque to everything except the usage policy, which decides how often a Caller may Ask.
