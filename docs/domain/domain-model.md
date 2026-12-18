@@ -207,7 +207,8 @@ A person Asks the Chef, by voice or in writing; the Chef answers with a Chef Rep
 and what to do. An Ask is either about finding Meals, where the Chef sees each Meal's name and the names of
 its Ingredients' Foods and nothing else, or about one Meal, where the Chef sees that Meal's recipe (name,
 servings, Ingredients with quantities, Preparation, nutrition per serving) and the Conversation so far, and
-answers in words.
+answers in words. An Ask may also fill or change a Meal Draft, where the Chef sees the draft and the
+words, never the Food catalog.
 
 ```mermaid
 classDiagram
@@ -246,8 +247,17 @@ classDiagram
     Ask --> ChefReply : answered by
     ChefReply "1" *-- "0..*" Action : asks to
     Action <|.. SearchMeals
+    class MealDraft {
+        <<value object>>
+        name : or blank
+        servings : or blank
+        ingredients : Food name, quantity or blanks
+        steps
+    }
+
     Conversation "1" *-- "0..*" Exchange : oldest first
     Ask --> Conversation : may continue
+    Ask --> MealDraft : may fill or change
 ```
 
 Rules:
@@ -259,6 +269,10 @@ Rules:
   about that Meal only and does not change it.
 - The Chef sees only the latest Exchanges of a Conversation; how many is a setting.
 - A Caller may Ask only as often as the usage policy allows.
+- An Ask about a Meal Draft gets the whole draft back with a `message` saying what changed. The Chef
+  changes only what was asked and leaves blank what the words don't say; it never saves the Meal. Its
+  Ingredients are matched to Foods by name (ignoring case) in Pinch, not by the Chef; the Chef reads Food
+  names from Nutrition and never changes Foods.
 
 **Chef** — the one who answers an Ask: understands Polish or English, spoken or typed, and turns it into
 Actions. Today an AI model; which one is not part of the model.
@@ -284,6 +298,11 @@ _Avoid_: chat, thread, session
 
 **Exchange** — one Ask about a Meal and the Chef's answer: what was heard and the `message`.
 _Avoid_: turn, message pair
+
+**Meal Draft** — a Meal being written: it may have blanks and Ingredients whose Food is only a name, not
+yet in the catalog. Held by the client, never stored by Pinch; the Chef fills or changes it on request,
+and the person saves it as a Meal.
+_Avoid_: form, recipe draft, template
 
 **Caller** — who is Asking, as far as limits are concerned. Today the client's IP address; later a person
 with an account. Opaque to everything except the usage policy, which decides how often a Caller may Ask.

@@ -41,7 +41,8 @@ form filled, then ask for corrections ("you forgot the apple") until it is right
 - **R2.** A Meal Draft is `{ "name": string | null, "servings": int | null, "ingredients": [{ "food":
   string, "amount": number | null, "unit": string | null }], "steps": [string] }`, where `unit` is `g`,
   `ml` or a Measure's name. It may be empty. The 0007 caps apply (name ≤ 120 characters, servings 1–100,
-  ≤ 40 Ingredients, ≤ 30 steps of ≤ 1000 characters, amount > 0 and ≤ 100 000); `text` is 1–4000
+  ≤ 40 Ingredients, ≤ 30 steps of ≤ 1000 characters, amount > 0 and ≤ 100 000), and `food` has 1–80
+  characters (a Food name's cap), `unit` ≤ 40; blank steps are dropped; `text` is 1–4000
   characters for an empty draft and 1–300 otherwise. A request that breaks them returns `400 { "error" }`.
 - **R3.** The reply is `{ "heard": string, "message": string | null, "draft": … }`. Its `draft` has the R2
   shape, except that each Ingredient is `{ "food": string, "foodId": string | null, "amount": number |
@@ -55,8 +56,9 @@ form filled, then ask for corrections ("you forgot the apple") until it is right
 - **R6.** Each returned Ingredient is matched to a Food whose name equals `food`, ignoring case and
   surrounding spaces:
   - matched: `foodId` and `food` are the Food's; a `unit` equal to the Food's unit keeps `amount`; a
-    `unit` equal to one of its Measures' names (ignoring case) gives `measureId`; any other unit uses
-    `metric` when its unit is the Food's unit, else `amount` becomes `null`. `metric` is then `null`.
+    `unit` equal to one of its Measures' names (ignoring case) gives `measureId`; any other unit (or none) uses
+    `metric` when its unit is the Food's unit, else `amount` becomes `null`; `unit` is then the Food's
+    unit. `metric` is then `null`.
   - unmatched: `foodId` and `measureId` are `null`; `food`, `amount`, `unit` and `metric` are as the chef
     gave them, for the browser to resolve once the Food is added.
 - **R7.** Silence returns `heard: ""`, `message: null` and the draft unchanged, without asking the chef.
@@ -103,8 +105,9 @@ form filled, then ask for corrections ("you forgot the apple") until it is right
 - **Assistant, Infrastructure:**
   - `GroqChef::draft`: the same chat model, `tool_choice: required`, one tool `draft(message, changed,
     name, servings, ingredients[{ name, quantity, unit, metricAmount, metricUnit }], steps)`. The prompt
-    carries the current draft as text and the rules of R4, R5, R7. `changed: false` → the sent draft is
-    returned as it was.
+    carries the current draft as JSON in the tool's own fields and the rules of R4, R5, R7. `changed:
+    false` → the sent draft is returned as it was. What the model returns over a cap is left blank, cut
+    short or left out rather than failing the Ask.
   - `NutritionFoodCatalog` calls `FindFoods` (ADR 0008: Assistant Infrastructure → Nutrition Application).
 - **Assistant, UI:** `ChefController` gets the `meal-draft` route; parsing of `draft` and the caps in one
   place; the usage policy before the use case.
@@ -171,13 +174,13 @@ Recipes and speech go to Groq as in spec 0005; the draft stays in the browser.
 
 ## Tasks
 
-- [ ] T1. Domain model: Meal Draft in the Assistant section (`pinch: docs/domain/domain-model.md`).
-- [ ] T2. Backend, test-first: `FindFoods` (`pinch-backend: src/Nutrition/Application/`, tests).
-- [ ] T3. Backend, test-first: `MealDraft`, `DraftIngredient`, `FoodCatalog`, `NutritionFoodCatalog`
+- [x] T1. Domain model: Meal Draft in the Assistant section (`pinch: docs/domain/domain-model.md`).
+- [x] T2. Backend, test-first: `FindFoods` (`pinch-backend: src/Nutrition/Application/`, tests).
+- [x] T3. Backend, test-first: `MealDraft`, `DraftIngredient`, `FoodCatalog`, `NutritionFoodCatalog`
   (`src/Assistant/`, tests).
-- [ ] T4. Backend, test-first: `GroqChef::draft` and its prompt (`src/Assistant/Infrastructure/Groq/`,
+- [x] T4. Backend, test-first: `GroqChef::draft` and its prompt (`src/Assistant/Infrastructure/Groq/`,
   tests).
-- [ ] T5. Backend, test-first: `DraftMeal`, `POST /api/chef/meal-draft` (`src/Assistant/`, tests).
+- [x] T5. Backend, test-first: `DraftMeal`, `POST /api/chef/meal-draft` (`src/Assistant/`, tests).
 - [ ] T6. Smoke test locally with the real key; tune the prompt with the user.
 - [ ] T7. Update `backend/AGENTS.md`; open the backend PR; review fixes and replies; user merges; check
   production.
