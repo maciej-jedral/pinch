@@ -47,8 +47,9 @@ Meal from speech or a pasted recipe (spec 0008, next): that needs a form to fill
   - The request carries no Nutrient Amounts; any sent are ignored.
   - A name that is missing, blank or over 80 characters: `422 { "error": "…" }`.
 - **R3.** An estimate is checked before it is stored: every amount is a number ≥ 0, energy ≤ 900 kcal,
-  sugar ≤ carbohydrate, protein + carbohydrate + fat + fibre ≤ 100 g, Measure names are not `g` or `ml`
-  and amounts are > 0. An estimate that fails is not stored: `503 { "error": "…" }`.
+  sugar ≤ carbohydrate, protein + carbohydrate + fat + fibre ≤ 100 g. An estimate that fails is not
+  stored: `503 { "error": "…" }`. Measures are extras: one the Food refuses (named `g` or `ml`, blank,
+  twice, amount not > 0) is left out and the Food is stored with the rest, up to three.
 - **R4.** `POST /api/meals` with `{ "name", "servings", "ingredients": [{ "foodId", "amount", "measureId":
   string | null }], "steps": [string] }` stores a Meal and returns `201 { "id" }`. Caps: name 1–120
   characters, servings 1–100, 1–40 Ingredients, 1–30 steps of 1–1000 characters each, amount > 0 and ≤ 100 000 (the stored `numeric(10,3)` holds less
@@ -67,17 +68,20 @@ Meal from speech or a pasted recipe (spec 0008, next): that needs a form to fill
   quiet line *+ Add your own meal* links to `/meals/new`. At the end of the Meal list a last row in the
   list's thin style, *+ Add a meal*, links there too (on phones it is the only way in).
 - **R8.** `/meals/new` shows the form in the detail pane (full screen on phones), the list staying on the
-  left: **Name**, **Servings**, **Ingredients**, **Preparation**, **Save**.
+  left: **Name**, **Servings** (typed, or counted with − and + from 1 to 100), **Ingredients**,
+  **Preparation**, **Save**.
 - **R9.** An Ingredient row: a Food picker, a quantity and a unit (the Food's `g`/`ml` and its Measures),
   and a ×. The picker filters the catalog as you type; its last option is *Add "…" as a new food* unless
   the text matches a Food exactly. *+ Add ingredient* adds a row.
 - **R10.** Choosing *Add "…" as a new food* calls R2 and the row shows:
   - while waiting: *The chef is weighing it…*;
-  - on success: the Food as the chef named it, and one quiet line with the six Nutrient Amounts per 100
-    of its unit followed by *estimated by the chef* (read-only). A Food that already existed is simply
-    picked;
+  - on success: the Food as the chef named it, and one quiet green line *New food added, nutrition
+    estimated* with a *Details* toggle that shows the six Nutrient Amounts per 100 of its unit followed
+    by *estimated by the chef* (read-only). A Food that already existed is simply picked;
   - not a food: *The chef doesn't think that's a food.*;
-  - `503`, `429`, network: *The chef is off — pick a food from the list.*
+  - `429`: the backend's own sentence, so the day limit reads *You have added enough new foods for today.
+    Try again tomorrow.* and Groq's limit *Too many requests to the chef. Try again later.*;
+  - `503`, network: *The chef is off — pick a food from the list.*
 - **R11.** Preparation: numbered steps, *+ Add step*, a × on each. Steps and Ingredients are reordered by
   dragging a faint ⋮⋮ handle at their left (mouse and touch), or from the keyboard: focus the handle,
   Space, ↑/↓, Space; moves are announced to screen readers.
