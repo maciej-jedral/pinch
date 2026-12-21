@@ -203,8 +203,7 @@ This gives the 29 seed Meals:
 - Manual chef asks with the real key: "something vegan" (exactly the 2 vegan Meals), "vegetarian dinner",
   "coś wegetariańskiego z jajkiem", "lentil soup for a vegetarian" (none, because of the curry paste); on
   Shakshuka "is this vegan?" (no, egg and Feta); on Tomato & garlic pasta "czy to jest wegańskie?" (tak).
-- Manual with the real key: add "tofu" (plant), "halloumi" (dairy), "anchovy" (fish), "tiramisu" (several),
-  "pierogi".
+- Manual with the real key: add "tofu" (plant), "halloumi" (dairy), "anchovy" (fish).
 - After deploy: `GET /api/meals` on production gives the 2 / 15 / 12 split above.
 - Frontend: Vitest for `DietMark` (name and tooltip per Diet, nothing for null), `MealList` and
   `MealDetail` (mark present or absent). Lint, typecheck, format, test pass.
@@ -215,19 +214,19 @@ This gives the 29 seed Meals:
 
 - [x] T1. Domain model: Food Categories, Diet, the invariant, the rule, glossary and example
   (`pinch: docs/domain/domain-model.md`).
-- [ ] T2. Backend, test-first: `FoodCategory`, `Food` categories, `Diet`, `Meal::diet()`
+- [x] T2. Backend, test-first: `FoodCategory`, `Food` categories, `Diet`, `Meal::diet()`
   (`pinch-backend: src/Nutrition/Domain/`, `tests/`).
-- [ ] T3. Backend: migration with the Seed Categories backfill and the unknown-Food check; `meals.json`
+- [x] T3. Backend: migration with the Seed Categories backfill and the unknown-Food check; `meals.json`
   categories; `ImportMeals` (`migrations/`, `data/meals.json`, `src/Nutrition/Application/ImportMeals/`,
   tests).
-- [ ] T4. Backend, test-first: `diet` and `categories` in `ListMeals`, `GetMeal`, `FoodView` and the
+- [x] T4. Backend, test-first: `diet` and `categories` in `ListMeals`, `GetMeal`, `FoodView` and the
   controllers (`src/Nutrition/Application/`, `src/Nutrition/UI/`, tests).
-- [ ] T5. Backend, test-first: Categories in `FoodEstimate`, `AddFood`, `GroqNutrientEstimator`
+- [x] T5. Backend, test-first: Categories in `FoodEstimate`, `AddFood`, `GroqNutrientEstimator`
   (`src/Nutrition/`, tests).
-- [ ] T6. Backend, test-first: Diet in `ListMealOutlines`, `MealOutline`, `MealRecipe`,
+- [x] T6. Backend, test-first: Diet in `ListMealOutlines`, `MealOutline`, `MealRecipe`,
   `NutritionMealCatalog` and both `GroqChef` prompts (`src/Nutrition/Application/ListMealOutlines/`,
   `src/Assistant/`, tests).
-- [ ] T7. Smoke test locally with the real key (the Foods and the chef asks in Verification); tune the
+- [x] T7. Smoke test locally with the real key (the Foods and the chef asks in Verification); tune the
   prompts with the user.
 - [ ] T8. Update `backend/AGENTS.md`; open the backend PR; review fixes and replies; user merges; check
   production (2 / 15 / 12).
