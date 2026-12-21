@@ -145,6 +145,6 @@ cannot be merged, and marking it ready starts a real run.
       e2e-pr.yml`); frontend PR green, R4 checked on it.
 - [x] T6. Backend caller (`backend: .github/workflows/e2e.yml`), after T5 is on frontend `main`; backend PR
       green.
-- [ ] T7. Docs: `AGENTS.md`, `frontend/AGENTS.md`, `frontend/README.md` (how to run e2e).
+- [x] T7. Docs: `AGENTS.md`, `frontend/AGENTS.md`, `frontend/README.md` (how to run e2e).
 - [ ] T8. After ~10 green runs: numbered steps for the user to add the check to both `main` rulesets;
       verify R8; bump submodules; spec → Implemented.
