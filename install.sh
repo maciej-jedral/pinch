@@ -10,8 +10,20 @@ for tool in docker openssl; do
   fi
 done
 
-echo "==> Fetching backend/frontend submodules"
-git submodule update --init --recursive
+# worktree.sh has already checked the submodules out on the workspace's branches;
+# an update here would detach them again.
+if [ "${PINCH_SKIP_SUBMODULES:-}" != 1 ]; then
+  echo "==> Fetching backend/frontend submodules"
+  git submodule update --init --recursive
+fi
+
+# Ports and project name of a workspace (spec 0011); the main checkout has no .env.
+backend_port=8000
+frontend_port=3000
+if [ -f .env ]; then
+  backend_port=$(sed -n 's/^BACKEND_PORT=//p' .env)
+  frontend_port=$(sed -n 's/^FRONTEND_PORT=//p' .env)
+fi
 
 # .env.dev.local: Symfony loads .env.dev *after* .env.local, and the committed
 # backend/.env.dev sets its own APP_SECRET, so a plain .env.local would be overridden.
@@ -29,6 +41,10 @@ if [ ! -f frontend/.env.local ]; then
 else
   echo "==> frontend/.env.local already exists, leaving it alone"
 fi
+
+echo "==> Creating the shared Composer and npm cache volumes"
+docker volume create pinch-composer-cache > /dev/null
+docker volume create pinch-npm-cache > /dev/null
 
 echo "==> Building images"
 docker compose build
@@ -70,12 +86,12 @@ else
   echo "==> Meals already there, leaving them alone"
 fi
 
-cat <<'EOF'
+cat <<EOF
 
 Pinch is up:
 
-  frontend  -> http://localhost:3000
-  backend   -> http://localhost:8000/api/meals
+  frontend  -> http://localhost:${frontend_port}
+  backend   -> http://localhost:${backend_port}/api/meals
 
 Run "docker compose logs -f" to follow logs, "docker compose down" to stop.
 EOF

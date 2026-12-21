@@ -22,15 +22,19 @@ services:
     # No env_file here on purpose: Symfony's Dotenv reads /app/.env* through the
     # bind mount. Injecting them as real env vars made APP_ENV=dev override the
     # test env forced by phpunit.dist.xml.
+    # Host ports come from the root .env of a workspace (spec 0011); without one, 8000/3000.
     ports:
-      - "8000:8000"
+      - "${BACKEND_PORT:-8000}:8000"
     depends_on:
       database:
         condition: service_healthy
     # vendor/ lives in the bind mount (install.sh runs `composer install` in the
     # container) so the IDE on the host sees the same files the container runs.
+    environment:
+      COMPOSER_CACHE_DIR: /cache/composer
     volumes:
       - ./backend:/app
+      - composer_cache:/cache/composer
 
   frontend:
     build: ./frontend
@@ -39,13 +43,25 @@ services:
         required: false
     environment:
       WATCHPACK_POLLING: "true"
+      # Wins over frontend/.env.local, so the browser calls this stack's backend.
+      NEXT_PUBLIC_API_URL: http://localhost:${BACKEND_PORT:-8000}
+      npm_config_cache: /cache/npm
     ports:
-      - "3000:3000"
+      - "${FRONTEND_PORT:-3000}:3000"
     depends_on:
       - backend
     # node_modules/ lives in the bind mount (install.sh runs `npm ci` in the container).
     volumes:
       - ./frontend:/app
+      - npm_cache:/cache/npm
 
 volumes:
   database_data:
+  # Download caches shared by every stack (main and workspaces). External, so one
+  # stack's `down -v` never deletes them; install.sh creates them.
+  composer_cache:
+    external: true
+    name: pinch-composer-cache
+  npm_cache:
+    external: true
+    name: pinch-npm-cache
