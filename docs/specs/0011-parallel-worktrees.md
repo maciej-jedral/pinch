@@ -1,8 +1,8 @@
 # 0011. Parallel worktrees
 
-- **Status:** Accepted
+- **Status:** Implemented
 - **Date:** 2026-12-21
-- **Implemented in:**
+- **Implemented in:** meta-repo commits (`worktree.sh`, compose, hooks, docs)
 
 ## Problem
 
@@ -152,14 +152,14 @@ workspace session, so its `.env` picks its stack (R8), to be checked in T6.
 
 ## Tasks
 
-- [ ] T1. Ports, `NEXT_PUBLIC_API_URL`, cache volumes (`pinch: docker-compose.yml`, `install.sh`)
-- [ ] T2. Ignore the root `.env` and the worktrees folder (`pinch: .gitignore`)
-- [ ] T3. `worktree.sh new`: worktree, submodules, branches, git identity, env files, ports, install
+- [x] T1. Ports, `NEXT_PUBLIC_API_URL`, cache volumes (`pinch: docker-compose.yml`, `install.sh`)
+- [x] T2. Ignore the root `.env` and the worktrees folder (`pinch: .gitignore`)
+- [x] T3. `worktree.sh new`: worktree, submodules, branches, git identity, env files, ports, install
       (`pinch: worktree.sh`)
-- [ ] T4. `worktree.sh list` and `rm` with the safety checks (`pinch: worktree.sh`)
-- [ ] T5. `WorktreeCreate` and `WorktreeRemove` hooks (`pinch: .claude/hooks/worktree-create.sh`,
+- [x] T4. `worktree.sh list` and `rm` with the safety checks (`pinch: worktree.sh`)
+- [x] T5. `WorktreeCreate` and `WorktreeRemove` hooks (`pinch: .claude/hooks/worktree-create.sh`,
       `.claude/hooks/worktree-remove.sh`, `.claude/settings.json`)
-- [ ] T6. Check that the existing hooks act on the workspace's stack; fix them if not (`pinch:
+- [x] T6. Check that the existing hooks act on the workspace's stack; fix them if not (`pinch:
       .claude/hooks/`)
-- [ ] T7. Run the Verification list
-- [ ] T8. Docs (`pinch: AGENTS.md`, `README.md`); ADR 0006 linked from them
+- [x] T7. Run the Verification list
+- [x] T8. Docs (`pinch: AGENTS.md`, `README.md`); ADR 0006 linked from them

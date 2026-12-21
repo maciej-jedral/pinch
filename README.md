@@ -58,6 +58,29 @@ When you need to rebuild:
 - **Dockerfile changed**: `docker compose build backend` or `docker compose build frontend`, then `docker compose up -d`.
 - **Database schema changed** (new Doctrine migration): `docker compose exec backend bin/console doctrine:migrations:migrate`.
 
+## Parallel workspaces
+
+To work on several features at once (for example with several Claude Code sessions), each gets a
+workspace: a git worktree of this repo with its own branches and its own running stack, on its own ports.
+Why it works this way: [ADR 0006](docs/adr/0006-one-stack-per-worktree.md).
+
+```bash
+./worktree.sh new my-feature     # run in the main checkout; a few minutes
+./worktree.sh list               # workspaces, their ports, branches and whether they run
+./worktree.sh rm my-feature      # refuses while there is uncommitted or unpushed work
+```
+
+`new` creates `.claude/worktrees/my-feature` on branch `worktree-my-feature`, checks out `backend/` and
+`frontend/` on a new branch `my-feature` from their `origin/main`, copies your local env files, picks the
+next free ports (8001/3001, then 8002/3002, …) into a root `.env`, and runs `./install.sh` there. The
+workspace's database starts clean, with the Meals. `claude --worktree my-feature` does the same through a
+Claude Code hook, and removes the workspace the same way when you leave the session and choose remove.
+
+Inside a workspace, plain `docker compose …` works on that workspace's stack. Open the PRs from its
+`backend/` and `frontend/` branches; bump the submodule pointers on `main` in the main checkout after they
+merge. `rm` stops the stack, deletes its database volume, the worktree and the `worktree-…` branch; your
+pushed branches stay on GitHub. `./worktree.sh rm --force <name>` removes it even with unsaved work.
+
 ## Decisions and state
 
 - [`docs/adr/`](docs/adr/) — architecture decision records: why things are the way they are. Repo-specific ones live in each submodule's `docs/adr/`.
