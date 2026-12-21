@@ -55,6 +55,20 @@ services:
       - ./frontend:/app
       - npm_cache:/cache/npm
 
+  # End-to-end tests against this running stack (spec 0012): `docker compose run --rm e2e`.
+  # The image tag must match @playwright/test in frontend/package.json (pinned exactly).
+  # Host networking, so the browser reaches the stack's ports as on the host.
+  e2e:
+    image: mcr.microsoft.com/playwright:v1.66.1-noble
+    profiles: [e2e]
+    network_mode: host
+    working_dir: /app
+    environment:
+      E2E_BASE_URL: http://localhost:${FRONTEND_PORT:-3000}
+    volumes:
+      - ./frontend:/app
+    command: ["npm", "run", "e2e"]
+
 volumes:
   database_data:
   # Download caches shared by every stack (main and workspaces). External, so one

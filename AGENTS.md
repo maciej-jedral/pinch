@@ -26,6 +26,9 @@ add a Meal; per-IP day limits only. Terms: `docs/domain/domain-model.md`; what e
 specs in `docs/specs/`. Locally the chef needs a Groq key in `backend/.env.dev.local`; without one it is
 "off" and the rest works.
 
+**End-to-end tests** (Playwright) live in `frontend/e2e/` and run on every non-draft PR in both repos
+(`frontend/.github/workflows/e2e.yml`, spec 0012); locally, with the stack up: `docker compose run --rm e2e`.
+
 **AI code review** runs on backend and frontend PRs (`docs/specs/0001-code-review-agent.md`): the prompt
 is `.github/code-review/prompt.md`, each repo's own rules are its `.github/review-rules.md`.
 

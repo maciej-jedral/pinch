@@ -135,13 +135,13 @@ cannot be merged, and marking it ready starts a real run.
 
 ## Tasks
 
-- [ ] T1. Check host networking from a container on this laptop (`docker run --network host` reaching
-      `localhost:3000`); pick the R9 approach.
-- [ ] T2. Playwright set-up: dev dependency, config, `e2e` script, Vitest/ESLint/TS includes
+- [x] T1. Check host networking from a container on this laptop (`docker run --network host` reaching
+      `localhost:3000`); pick the R9 approach. Works (Docker Desktop 29.7): `network_mode: host`.
+- [x] T2. Playwright set-up: dev dependency, config, `e2e` script, Vitest/ESLint/TS includes
       (`frontend: package.json, playwright.config.ts, vitest.config.ts, eslint.config.mjs, tsconfig.json`).
-- [ ] T3. The test (`frontend: e2e/add-a-meal.spec.ts`); passes locally against the dev stack.
-- [ ] T4. `e2e` compose service (`pinch: docker-compose.yml`).
-- [ ] T5. Reusable workflow and the frontend PR caller (`frontend: .github/workflows/e2e.yml,
+- [x] T3. The test (`frontend: e2e/add-a-meal.spec.ts`); passes locally against the dev stack.
+- [x] T4. `e2e` compose service (`pinch: docker-compose.yml`).
+- [x] T5. Reusable workflow and the frontend PR caller (`frontend: .github/workflows/e2e.yml,
       e2e-pr.yml`); frontend PR green, R4 checked on it.
 - [ ] T6. Backend caller (`backend: .github/workflows/e2e.yml`), after T5 is on frontend `main`; backend PR
       green.
