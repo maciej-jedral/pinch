@@ -30,6 +30,7 @@ classDiagram
         yield : N servings
         preparation : ordered steps
         nutritionPerServing()
+        diet()
     }
 
     class Ingredient {
@@ -40,6 +41,7 @@ classDiagram
     class Food {
         name
         unit : g or ml
+        categories : Plant, Dairy, Egg, Honey, Fish, Meat
     }
 
     class Measure {
@@ -74,6 +76,7 @@ Enforced by the aggregate on every change.
 - **Food** reports all six Standard Nutrients: Energy (kcal), Protein, Carbohydrate, Sugar, Fat, Fibre (g).
   Any other Nutrient (Salt, Vitamin D, …) is present only when known.
 - **Food** reports each Nutrient at most once.
+- **Food** has at least one Food Category, each at most once.
 - **Food** has no two Measures whose names differ only in case, and no Measure named `g` or `ml`
   ("3 g" would be ambiguous).
 - **Meal** has at least one Ingredient, a yield of at least one serving and a Preparation of at least one
@@ -97,6 +100,17 @@ Catalog rules, checked across Foods rather than by one aggregate:
 - A missing Nutrient Amount means unknown, not zero. Totals of a non-standard Nutrient are a lower bound and
   state their coverage ("Salt 2.25 g, from 1 of 3 Portions"). Standard Nutrient totals are always complete.
 - Energy is stored as labelled, never derived from the macronutrients.
+
+## Diet rules
+
+- Food Categories come from Pinch, never from the person adding a Food, like Nutrient Amounts: the seed
+  data sets them, and a Food added through the app has them set by the Chef.
+- A Meal's Diet is derived from its Ingredients' Foods and never stored:
+  - **vegan** when every Food has only Plant;
+  - otherwise **vegetarian** when no Food has Meat or Fish;
+  - otherwise none.
+- A Food Category says what a Food is in the everyday sense: Parmesan is Dairy, Curry paste (with shrimp
+  paste) is Plant and Fish. Finer points such as rennet or gelatine are not modelled.
 
 **Derived views**, not concepts: the calendar is Portions grouped by date; daily totals are the
 per-Nutrient sum of a date's Portions; how often a Meal is eaten is the count of its Portions.
@@ -162,6 +176,9 @@ Derived values (computed, never stored):
 | Portion 1 egg | 50/100 × 13 | 6.5 g |
 | Daily total 2026-12-15 | 50.6 + 6.5 | 57.1 g |
 
+Diet: Spaghetti is Plant, Guanciale Meat, Egg Egg and Pecorino Dairy. Guanciale is Meat, so Spaghetti
+carbonara's Diet is none.
+
 ## Glossary
 
 **Meal** — a named, reusable thing you eat: "spaghetti carbonara". Made of Ingredients and makes a yield
@@ -202,13 +219,21 @@ _Avoid_: mandatory nutrient, core nutrient, macro
 **Nutrient Amount** — how much of one Nutrient a Food has per 100 of its unit.
 _Avoid_: nutrition value, nutrition fact
 
+**Food Category** — what a Food is made of, in the everyday sense: Plant, Dairy, Egg, Honey, Fish
+(seafood included) or Meat. A mixture like Pesto has several (Plant and Dairy).
+_Avoid_: type, group, tag, label
+
+**Diet** — what a Meal suits, vegan or vegetarian, worked out from its Foods' Categories. A Meal may have
+none.
+_Avoid_: dietary label, badge
+
 ## Assistant
 
 A person Asks the Chef, by voice or in writing; the Chef answers with a Chef Reply that says what it heard
-and what to do. An Ask is either about finding Meals, where the Chef sees each Meal's name and the names of
-its Ingredients' Foods and nothing else, or about one Meal, where the Chef sees that Meal's recipe (name,
-servings, Ingredients with quantities, Preparation, nutrition per serving) and the Conversation so far, and
-answers in words. An Ask may also fill or change a Meal Draft, where the Chef sees the draft and the
+and what to do. An Ask is either about finding Meals, where the Chef sees each Meal's name, its Diet and the
+names of its Ingredients' Foods and nothing else, or about one Meal, where the Chef sees that Meal's recipe
+(name, servings, Diet, Ingredients with quantities, Preparation, nutrition per serving) and the
+Conversation so far, and answers in words. An Ask may also fill or change a Meal Draft, where the Chef sees the draft and the
 words, never the Food catalog.
 
 ```mermaid
@@ -264,6 +289,8 @@ classDiagram
 Rules:
 
 - A Chef Reply names only Meals that exist; anything else the Chef names is dropped.
+- The Chef takes a Meal's Diet from Pinch and does not work it out again from Food names: a vegan Ask gets
+  only vegan Meals, a vegetarian Ask vegan or vegetarian ones.
 - A request that is not about food gets a Chef Reply with no Actions.
 - An Ask with no words (silence) gets an empty `heard` and no Actions; the Chef is not asked.
 - An Ask about a Meal gets a `message` in the language it was asked in, and no Actions. The Chef answers

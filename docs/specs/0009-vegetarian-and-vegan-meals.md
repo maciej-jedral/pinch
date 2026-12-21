@@ -213,7 +213,7 @@ This gives the 29 seed Meals:
 
 ## Tasks
 
-- [ ] T1. Domain model: Food Categories, Diet, the invariant, the rule, glossary and example
+- [x] T1. Domain model: Food Categories, Diet, the invariant, the rule, glossary and example
   (`pinch: docs/domain/domain-model.md`).
 - [ ] T2. Backend, test-first: `FoodCategory`, `Food` categories, `Diet`, `Meal::diet()`
   (`pinch-backend: src/Nutrition/Domain/`, `tests/`).
