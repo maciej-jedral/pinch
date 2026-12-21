@@ -15,7 +15,7 @@ Pinch already holds every Meal's Foods, so it can work this out and show it.
 - Each Food says what it is made of, in **Food Categories**: Plant, Dairy, Egg, Honey, Fish, Meat.
 - A Meal's **Diet** (vegan, vegetarian or neither) is worked out from its Foods' Categories on read and
   never stored, like its nutrition.
-- A vegan Meal shows a sprout and a vegetarian Meal shows a leaf, in a quiet sage, in the Meal list and on
+- A vegan Meal shows a sprout and a vegetarian Meal shows a leaf, in leaf green, in the Meal list and on
   the Meal's page. A Meal shows only one of them, the stricter it earns.
 - Food Categories come from Pinch, never from the person adding a Food: the seed data sets them, and the
   chef sets them for a Food added through the app.
@@ -75,7 +75,7 @@ Pinch already holds every Meal's Foods, so it can work this out and show it.
   "Vegan" or "Vegetarian".
 - **R11.** On a Meal's page the same mark is followed by the word "Vegan" or "Vegetarian", on the line
   with "Serves N". A Meal with no Diet shows neither.
-- **R12.** Both marks follow `docs/design.md` Icons (thin line, `currentColor`) and use a new sage colour
+- **R12.** Both marks follow `docs/design.md` Icons (thin line, `currentColor`) and use a new green colour
   token `--diet`, separate from `--added`. Their colour and shape don't change on hover.
 
 ## Seed Categories
@@ -154,9 +154,9 @@ This gives the 29 seed Meals:
 - `src/components/cookbook/DietMark.tsx`: `LeafIcon` (one leaf with a midrib) and `SproutIcon` (two leaves
   on a short stem), 32 × 32 viewBox, stroke 1.5, `aria-hidden`. The wrapper `<span role="img"
   aria-label title>` carries the name. Size: 16 px in the list, and 16 px with the word on the Meal's page.
-- `MealList.tsx`: the mark at the row's right edge, `ml-auto`, `shrink-0`. Long names truncate before it.
+- `MealList.tsx`: the mark at the row's right edge, `ml-auto`, `shrink-0`. Long names wrap as before; the mark sits beside their first line.
 - `MealDetail.tsx`: the mark and word after "Serves N", separated like the existing secondary text.
-- `src/app/globals.css`: `--diet: #6f8f74` mapped to `--color-diet`. `docs/design.md`: a Colour row "A
+- `src/app/globals.css`: `--diet: #3f9a55` mapped to `--color-diet`. `docs/design.md`: a Colour row "A
   Meal's Diet mark", and the icon list gains the leaf and sprout.
 
 ## Decisions
@@ -185,8 +185,8 @@ This gives the 29 seed Meals:
   Diet goes into the prompt as a column, so search still understands everything else in the Ask.
   Rejected: filtering Meals in code before the chef (it would need to parse diet words out of the Ask
   first).
-- **Its own sage**: `--added` means "the chef just added this Food". The Diet mark needs a quieter tone
-  that sits beside grey text.
+- **Its own green**: `--added` means "the chef just added this Food". The Diet mark needs its own token, a
+  clear leaf green beside grey text (the first, quieter sage was hard to see).
 
 ## Verification
 
@@ -208,7 +208,7 @@ This gives the 29 seed Meals:
 - Frontend: Vitest for `DietMark` (name and tooltip per Diet, nothing for null), `MealList` and
   `MealDetail` (mark present or absent). Lint, typecheck, format, test pass.
 - Manual on the Vercel preview at 375 px and 1280 px: the marks line up at the row's edge, a long name
-  truncates before the mark, and the colour sits quietly beside the greys.
+  wraps with the mark beside its first line, and the green reads clearly beside the greys.
 
 ## Tasks
 
@@ -228,9 +228,9 @@ This gives the 29 seed Meals:
   `src/Assistant/`, tests).
 - [x] T7. Smoke test locally with the real key (the Foods and the chef asks in Verification); tune the
   prompts with the user.
-- [ ] T8. Update `backend/AGENTS.md`; open the backend PR; review fixes and replies; user merges; check
+- [x] T8. Update `backend/AGENTS.md`; open the backend PR; review fixes and replies; user merges; check
   production (2 / 15 / 12).
-- [ ] T9. Frontend: types, `DietMark`, `MealList`, `MealDetail`, `--diet`, `docs/design.md`, tests
+- [x] T9. Frontend: types, `DietMark`, `MealList`, `MealDetail`, `--diet`, `docs/design.md`, tests
   (`pinch-frontend: src/`, `docs/design.md`).
 - [ ] T10. Update `frontend/AGENTS.md`; open the frontend PR; review fixes and replies; user merges; check
   pinchapp.fyi.
