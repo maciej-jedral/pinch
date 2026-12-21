@@ -73,8 +73,8 @@ form filled, then ask for corrections ("you forgot the apple") until it is right
   Empty form: placeholder *Tell the chef the recipe, or paste it*, up to 4000 characters. Once anything is
   filled: *Tell the chef what to change*, up to 300 characters; a longer paste shows *Start over to paste
   another recipe* and isn't sent. Enter sends; the hat records as in search, for up to 60 seconds here.
-- **R10.** While the chef works, the form and the line are locked and a small pot with a spoon stirring
-  shows in place of the hat.
+- **R10.** While the chef works, the form and the line are locked and the hat thinks as in search, and a pot
+  with a spoon stirring covers the whole screen, for at least two seconds however fast the reply.
 - **R11.** A reply replaces the whole form. Its `message` shows on the line, quietly, with *Undo*, which
   puts back the form as it was before that reply (one step).
 - **R12.** A matched Ingredient fills its row: the Food, the amount and the unit (`g`/`ml` or the
