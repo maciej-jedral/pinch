@@ -40,26 +40,11 @@ Auth: `CLAUDE_CODE_OAUTH_TOKEN` secret (subscription token) in both repos. Spec:
 
 ## Parallel worktrees
 
-Several sessions can work at once, each in its own workspace ([ADR 0006](docs/adr/0006-one-stack-per-worktree.md),
-spec 0011): a git worktree of `pinch` at `.claude/worktrees/<name>` on branch `worktree-<name>` (never
-pushed), with `backend/` and `frontend/` on branch `<name>` from their `origin/main` (`terraform/` stays at
-the pinned commit), and its own Docker stack `pinch-<name>` on ports `8000+N`/`3000+N` from a gitignored root
-`.env`. Its database starts clean (migrations and the Meals). The main checkout has no `.env` and keeps
-8000/3000.
-
-- Create: `./worktree.sh new <name>` in the main checkout, or `claude --worktree <name>` (the
-  `WorktreeCreate` hook runs the same script; an existing workspace is opened again). Takes a few minutes.
-- `./worktree.sh list` shows the workspaces, ports, submodule branches and stacks.
-- Remove: `./worktree.sh rm <name>`, or choose remove when leaving a `claude --worktree` session
-  (`WorktreeRemove` hook). It refuses, naming what would be lost, while the worktree or a submodule has
-  uncommitted or untracked files or unpushed commits; otherwise it deletes the stack, its database volume,
-  the worktree and `worktree-<name>`. `rm --force` is for the user only. `git worktree move` does not work with submodules; workspaces are
-  only created and removed through `./worktree.sh`.
-- In a workspace, `docker compose` and the Claude Code hooks act on that workspace's stack.
-- Submodule pointer bumps in `pinch` happen only on `main`, after the PRs merge.
-- Subagents work in the folder of the session that started them, without `isolation: worktree`.
-- Composer and npm downloads are cached in the shared volumes `pinch-composer-cache` and
-  `pinch-npm-cache`; `vendor/` and `node_modules/` stay per checkout.
+A workspace is a git worktree at `.claude/worktrees/<name>` with its own Docker stack on ports from its
+root `.env` (ADR 0006; how-to in `README.md`, commands in `./worktree.sh`). In a workspace, `docker
+compose` and the hooks act on its own stack, and `backend/`/`frontend/` are on branch `<name>`. Submodule
+pointers are bumped only on `main` in the main checkout, after the PRs merge. `./worktree.sh rm --force`
+is for the user only. Subagents don't get worktrees.
 
 ## Rules for agents
 
