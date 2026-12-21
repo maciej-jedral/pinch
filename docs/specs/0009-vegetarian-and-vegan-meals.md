@@ -1,8 +1,8 @@
 # 0009. Vegetarian and vegan Meals
 
-- **Status:** Accepted
+- **Status:** Implemented
 - **Date:** 2026-12-21
-- **Implemented in:**
+- **Implemented in:** https://github.com/maciej-jedral/pinch-backend/pull/17, https://github.com/maciej-jedral/pinch-frontend/pull/20
 
 ## Problem
 
@@ -232,6 +232,6 @@ This gives the 29 seed Meals:
   production (2 / 15 / 12).
 - [x] T9. Frontend: types, `DietMark`, `MealList`, `MealDetail`, `--diet`, `docs/design.md`, tests
   (`pinch-frontend: src/`, `docs/design.md`).
-- [ ] T10. Update `frontend/AGENTS.md`; open the frontend PR; review fixes and replies; user merges; check
+- [x] T10. Update `frontend/AGENTS.md`; open the frontend PR; review fixes and replies; user merges; check
   pinchapp.fyi.
-- [ ] T11. Spec `Implemented`; bump submodules in `pinch`.
+- [x] T11. Spec `Implemented`; bump submodules in `pinch`.

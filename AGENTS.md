@@ -27,7 +27,7 @@ Meals that match. On a Meal's page the chef answers spoken questions about that 
 answer shows and the browser reads it aloud; the Conversation stays in the browser. Anyone can add a
 Meal at `/meals/new` (spec 0007): Ingredients come from the Food catalog (`GET /api/foods`), a missing
 Food is added by name (`POST /api/foods`) with its nutrition estimated by the chef on the server, and the
-Meal is saved with `POST /api/meals`; per-IP day limits only. Above the form the chef fills or changes it from a pasted, typed or spoken recipe (spec 0008, `POST /api/chef/meal-draft`; Ingredients are matched to Foods by name in the backend); the form stays in the browser until saved. Locally the chef needs a Groq key in `backend/.env.dev.local`; without one it is "off"
+Meal is saved with `POST /api/meals`; per-IP day limits only. Above the form the chef fills or changes it from a pasted, typed or spoken recipe (spec 0008, `POST /api/chef/meal-draft`; Ingredients are matched to Foods by name in the backend); the form stays in the browser until saved. Each Food has Food Categories (plant, dairy, egg, honey, fish, meat; set by the seed data or by the chef), and each Meal's Diet (vegan, vegetarian or none) is worked out from them in the backend: a sprout or a leaf in the list and on the Meal's page, and the chef searches and answers by it (spec 0009). Locally the chef needs a Groq key in `backend/.env.dev.local`; without one it is "off"
 and the rest works. `install.sh` migrates the database and loads the Meals with `bin/console app:import-meals
 data/meals.json`, which only fills an empty database. `GET /api/hello` (a `SELECT 1`) and `GET /api/health` (DB-free) remain.
 
