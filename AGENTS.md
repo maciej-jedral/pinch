@@ -18,25 +18,22 @@ MIT repos under `github.com/maciej-jedral`, linked as git submodules of this met
 | `pinch-frontend` → `frontend/` | Next.js 16 (App Router, TS strict, Tailwind v4) on Vercel | `https://pinchapp.fyi` |
 | `pinch-terraform` → `terraform/` | AWS EC2 + Neon Postgres + Porkbun DNS, Terraform via `./tf` (Docker) | — |
 
-Local dev: `./install.sh` once, then `docker compose up -d` (Postgres 18, backend on :8000, frontend on
-:3000). The app is a cookbook with a chef: the homepage lists Meals from `GET /api/meals`,
-`/meals/{id}` shows one from `GET /api/meals/{id}` with its nutrition per serving, calculated in the backend
-domain. The search field also asks the chef (spec 0005): typed or spoken requests go from the browser to
-`POST /api/chef` (backend context Assistant, Groq for speech and the chat model), which answers with the
-Meals that match. On a Meal's page the chef answers spoken questions about that Meal (spec 0006): the
-answer shows and the browser reads it aloud; the Conversation stays in the browser. Anyone can add a
-Meal at `/meals/new` (spec 0007): Ingredients come from the Food catalog (`GET /api/foods`), a missing
-Food is added by name (`POST /api/foods`) with its nutrition estimated by the chef on the server, and the
-Meal is saved with `POST /api/meals`; per-IP day limits only. Above the form the chef fills or changes it from a pasted, typed or spoken recipe (spec 0008, `POST /api/chef/meal-draft`; Ingredients are matched to Foods by name in the backend); the form stays in the browser until saved. Each Food has Food Categories (plant, dairy, egg, honey, fish, meat; set by the seed data or by the chef), and each Meal's Diet (vegan, vegetarian or none) is worked out from them in the backend: a sprout or a leaf in the list and on the Meal's page, and the chef searches and answers by it (spec 0009). Locally the chef needs a Groq key in `backend/.env.dev.local`; without one it is "off"
-and the rest works. `install.sh` migrates the database and loads the Meals with `bin/console app:import-meals
-data/meals.json`, which only fills an empty database. `GET /api/hello` (a `SELECT 1`) and `GET /api/health` (DB-free) remain.
+Local dev: `./install.sh` once (it also migrates and loads the seed Meals), then `docker compose up -d`
+(Postgres 18, backend on :8000, frontend on :3000). The app is a cookbook of Meals with nutrition per
+serving, calculated in the backend, and a chef: an AI assistant (Groq) that finds Meals, answers questions
+about one, estimates a new Food's nutrition and drafts a Meal from a recipe, typed or spoken. Anyone can
+add a Meal; per-IP day limits only. Terms: `docs/domain/domain-model.md`; what each feature does: the
+specs in `docs/specs/`. Locally the chef needs a Groq key in `backend/.env.dev.local`; without one it is
+"off" and the rest works.
 
-**AI code review** on backend and frontend PRs: Claude reviews when a PR is opened non-draft or marked
-ready, and again when the owner comments `@claude review`; pushes trigger nothing. Each repo's
-`.github/workflows/code-review.yml` (triggers) calls `.github/workflows/code-review.yml` here (the job);
-the prompt is `.github/code-review/prompt.md`, repo-specific rules are each repo's `.github/review-rules.md`.
-Auth: `CLAUDE_CODE_OAUTH_TOKEN` secret (subscription token) in both repos. Spec:
-`docs/specs/0001-code-review-agent.md`.
+**AI code review** runs on backend and frontend PRs (`docs/specs/0001-code-review-agent.md`): the prompt
+is `.github/code-review/prompt.md`, each repo's own rules are its `.github/review-rules.md`.
+
+**What an `AGENTS.md` holds**: what an agent can't find by reading the code — conventions, gotchas, where
+things live, which docs to read. Request shapes, limits and UI behaviour stay in the code and the specs. A
+folder gets its own `AGENTS.md` (with a `CLAUDE.md` of `@AGENTS.md` beside it) only when it is a stable
+boundary, such as a bounded context or `migrations/`, with more than a few rules that apply only while
+editing it; otherwise they are lines in its repo's `AGENTS.md`.
 
 ## Parallel worktrees
 
@@ -48,22 +45,20 @@ is for the user only. Subagents don't get worktrees.
 
 ## Rules for agents
 
-- **Grill, then confirm, then build.** For anything non-trivial run the grilling interview (numbered
-  rounds with recommendations), get an explicit go-ahead, then implement.
+- **Grill, spec, confirm, build.** For anything non-trivial run the grilling interview (numbered rounds
+  with recommendations), write a spec, get it accepted, then implement. Where specs go, their statuses
+  and the template: `docs/specs/README.md`.
 - **Respect deferrals.** When the user says something is out of scope, leave it out entirely — no
   "small additions".
-- **Non-trivial changes get a spec first.** After grilling, write a spec, get it accepted, then build.
-  Where specs go, their statuses and the template: `docs/specs/README.md`.
 - **Domain work uses `docs/domain/domain-model.md`.** When adding or changing anything in the domain
   (entities, API fields, UI labels, calculations), read it first and use its terms.
 - **Architecture changes go through ADRs.** Before changing an architectural decision, read the relevant
   ADR; a new or changed decision gets a new ADR. Where it goes and how to write it: `docs/adr/README.md`.
 - **Nothing runs on the host.** No php/composer/node/npm/terraform/aws binaries: `docker compose exec
   backend composer …`, `docker compose exec frontend npm …`, `terraform/tf …`.
-- **Claude Code hooks** (`.claude/settings.json`, scripts in `.claude/hooks/`): after each Edit/Write,
-  php-cs-fixer fixes the edited `backend/` PHP file and Prettier formats the edited `frontend/` file; on
-  Stop, PHPStan and deptrac run on the backend when its PHP files have uncommitted changes, and typecheck
-  + lint run on the frontend when its source files do; errors block. All skip when the stack is down.
+- **Hooks** (`.claude/settings.json`): each edited `backend/` PHP file gets php-cs-fixer and each edited
+  `frontend/` file Prettier; on Stop, PHPStan + deptrac (backend) and typecheck + lint (frontend) run
+  where there are uncommitted changes, and errors block. All skip when the stack is down.
 - **Submodule change = three steps**: commit+push inside `backend/`/`frontend/`/`terraform/` → in `pinch`:
   `git add <submodule> && git commit -m "Bump … submodule" && git push`. Skipping the second step leaves
   `install.sh` checking out stale code.
