@@ -141,7 +141,7 @@ EOF
 cmd_list() {
   [ $# -eq 0 ] || usage
   local name wt any=false
-  printf '%-20s %-11s %-30s %s\n' NAME PORTS BRANCHES STACK
+  printf '%-20s %-11s %-42s %s\n' NAME PORTS BRANCHES STACK
   while read -r name; do
     [ -n "$name" ] || continue
     any=true
@@ -150,9 +150,9 @@ cmd_list() {
     ports="$(env_value "$wt/.env" BACKEND_PORT)/$(env_value "$wt/.env" FRONTEND_PORT)"
     branches="backend:$(git -C "$wt/backend" branch --show-current 2>/dev/null || echo '?')"
     branches+=" frontend:$(git -C "$wt/frontend" branch --show-current 2>/dev/null || echo '?')"
-    running=$(cd "$wt" && docker compose ps --status running --services 2>/dev/null | wc -l)
+    running=$(cd "$wt" && docker compose ps --status running --services 2>/dev/null | grep -c . || true)
     if [ "$running" -gt 0 ]; then stack="running ($running)"; else stack="stopped"; fi
-    printf '%-20s %-11s %-30s %s\n' "$name" "$ports" "$branches" "$stack"
+    printf '%-20s %-11s %-42s %s\n' "$name" "$ports" "$branches" "$stack"
   done < <(workspace_names)
   [ "$any" = true ] || echo "(no workspaces)"
 }
