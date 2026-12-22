@@ -17,15 +17,20 @@ The same rule as ADRs (`docs/adr/README.md`):
 
 ## Lifecycle
 
-1. Grill the user, then write the spec as `NNNN-short-kebab-title.md`. Take the next number in the target
-   folder; numbers are per folder. Status: `Draft`.
-2. Add the **Tasks** checklist; the user approves spec and tasks together. Status: `Accepted`. Only then
-   does implementation start.
-3. Build it on a branch, ticking tasks off in the spec as they are done. The checklist is where a new
+1. Grill the user, starting with "what happens if we don't build this?", then write the spec as
+   `NNNN-short-kebab-title.md`. Take the next number in the target folder; numbers are per folder.
+   Status: `Draft`.
+2. Add the **Tasks** checklist, then run the `spec-reviewer` agent (`.claude/agents/spec-reviewer.md`) once,
+   giving it only the spec's path. Check each finding; fix the clear mistakes in the spec. Run it again only
+   if the user's answers change the spec a lot.
+3. Ask the user to accept the spec and tasks together, listing what the review changed, the findings
+   rejected and why, and the decisions left for them. On their yes, Status: `Accepted`. Only then does
+   implementation start.
+4. Build it on a branch, ticking tasks off in the spec as they are done. The checklist is where a new
    session picks up the work.
-4. When the implementation PR is merged, set the status to `Implemented` and fill in **Implemented in**
+5. When the implementation PR is merged, set the status to `Implemented` and fill in **Implemented in**
    with the PR link. A spec that is dropped gets `Abandoned` with a one-line reason.
-5. An `Implemented` or `Abandoned` spec is never edited again. A later change gets a new spec that links
+6. An `Implemented` or `Abandoned` spec is never edited again. A later change gets a new spec that links
    the old one.
 
 If the design changes during implementation, update the spec while it is still `Accepted`, and tell the
